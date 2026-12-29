@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Seven-seat MPV — illustration, not a photo of this unit">
+<title>Seven-seat MPV — illustration, not a photo of this unit</title>
+<rect width="640" height="400" fill="#f4f6f8"/>
+<line x1="40" y1="334" x2="600" y2="334" stroke="#c9d1da" stroke-width="4"/><path d="M50 300 L50 220 Q58 200 95 195 L160 140 Q175 126 205 125 L480 125 Q520 127 540 170 L568 200 Q590 206 592 228 L592 300 Z" fill="#ffffff" stroke="#1f2933" stroke-width="5" stroke-linejoin="round"/><path d="M175 148 L208 138 L300 138 L300 190 L145 190 Z M315 138 L410 138 L410 190 L315 190 Z M425 138 L478 138 Q505 141 520 170 L530 190 L425 190 Z" fill="#cfe0f5" stroke="#1f2933" stroke-width="3"/><circle cx="160" cy="300" r="34" fill="#1f2933"/><circle cx="160" cy="300" r="19" fill="#9aa5b1"/><circle cx="160" cy="300" r="6" fill="#1f2933"/><circle cx="490" cy="300" r="34" fill="#1f2933"/><circle cx="490" cy="300" r="19" fill="#9aa5b1"/><circle cx="490" cy="300" r="6" fill="#1f2933"/>
+<rect x="0" y="366" width="640" height="34" fill="#ffffff" opacity="0.92"/>
+<text x="16" y="388" font-family="Noto Sans, Segoe UI, sans-serif" font-size="15" fill="#6b7785">Illustration — not a photo of this unit · Seven-seat MPV</text>
+</svg>

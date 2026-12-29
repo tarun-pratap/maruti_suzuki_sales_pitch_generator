@@ -1,0 +1,24 @@
+{
+  "_notice": "FICTIONAL regression fixture modelled on the older Swift training example. Kept OUTSIDE the eight demo listings. The training example's owner occupation is deliberately NOT ingested (R09-R12 excluded by policy).",
+  "reference_date": "2026-12-27",
+  "dealer": {"code": "NOIDA-DEMO", "name": "True Value Noida (fictional demo)"},
+  "vehicles": [
+    {
+      "vehicle": {"stock_id": "REG-SWIFT-2015", "model": "Swift", "variant": "VDi", "manufacture_year": 2015,
+                  "odometer_km": 89500, "odometer_date": "2026-12-10", "fuel": "diesel", "gearbox": "manual",
+                  "owner_count": 1, "owner_count_doc_ref": "RC-REG-1", "sales_status": "pending",
+                  "drive_clearance": "pending", "accident_history": {"status": "unavailable"}},
+      "equipment": [
+        {"id": "EQ-R1", "feature": "touchscreen", "present": "yes", "origin": "aftermarket", "working": "pass",
+         "checked_on": "2026-12-09", "evidence_ref": "CHK-R1", "included_in_sale": true},
+        {"id": "EQ-R2", "feature": "alloys", "present": "yes", "origin": "unknown", "working": "untested"},
+        {"id": "EQ-R3", "feature": "abs_ebd", "present": "yes", "origin": "factory", "working": "pass",
+         "checked_on": "2026-12-09", "evidence_ref": "CHK-R3"}
+      ],
+      "documents": [{"kind": "rc", "status": "clear"}, {"kind": "insurance", "status": "pending"}],
+      "inspections": [{"id": "INS-R1", "result": "ok", "date": "2026-12-09", "checkpoints": 376}],
+      "quote": {"quote_date": "2026-12-15", "valid_until": "2027-01-05",
+                "lines": [{"kind": "vehicle", "label_en": "Vehicle", "amount_inr": 335000}]}
+    }
+  ]
+}

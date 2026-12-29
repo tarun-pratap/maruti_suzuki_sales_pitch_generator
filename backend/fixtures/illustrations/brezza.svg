@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Compact SUV — illustration, not a photo of this unit">
+<title>Compact SUV — illustration, not a photo of this unit</title>
+<rect width="640" height="400" fill="#f4f6f8"/>
+<line x1="40" y1="334" x2="600" y2="334" stroke="#c9d1da" stroke-width="4"/><path d="M70 300 L70 215 Q80 195 120 190 L195 135 Q210 122 240 122 L430 122 Q458 122 472 140 L520 190 Q565 195 575 215 L575 300 Z" fill="#ffffff" stroke="#1f2933" stroke-width="5" stroke-linejoin="round"/><path d="M210 145 L245 135 L330 135 L330 188 L180 188 Z M345 135 L430 135 Q448 137 458 150 L490 188 L345 188 Z" fill="#cfe0f5" stroke="#1f2933" stroke-width="3"/><circle cx="170" cy="300" r="34" fill="#1f2933"/><circle cx="170" cy="300" r="19" fill="#9aa5b1"/><circle cx="170" cy="300" r="6" fill="#1f2933"/><circle cx="470" cy="300" r="34" fill="#1f2933"/><circle cx="470" cy="300" r="19" fill="#9aa5b1"/><circle cx="470" cy="300" r="6" fill="#1f2933"/>
+<rect x="0" y="366" width="640" height="34" fill="#ffffff" opacity="0.92"/>
+<text x="16" y="388" font-family="Noto Sans, Segoe UI, sans-serif" font-size="15" fill="#6b7785">Illustration — not a photo of this unit · Compact SUV</text>
+</svg>

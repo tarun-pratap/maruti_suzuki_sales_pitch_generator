@@ -1,0 +1,31 @@
+/* Design tokens: quiet white surface, ink text, one restrained accent, clear status colours. */
+:root {
+  --font: 'Noto Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --ink: #1f2933;
+  --ink-2: #4b5866;
+  --ink-3: #6b7785;
+  --line: #d5dbe1;
+  --line-2: #eef1f4;
+  --surface: #ffffff;
+  --surface-2: #f6f8fa;
+  --accent: #1d4b91;
+  --accent-2: #e8eef8;
+  --ok: #1e6b3a;
+  --ok-bg: #e6f4ea;
+  --warn: #7a5300;
+  --warn-bg: #fff4d6;
+  --warn-line: #d39b17;
+  --bad: #8a2a1d;
+  --bad-bg: #fbe9e7;
+  --info: #24527a;
+  --info-bg: #e7f0f8;
+  --radius: 12px;
+  --radius-s: 8px;
+  --tap: 44px;
+  --shadow: 0 1px 2px rgba(31, 41, 51, 0.06), 0 4px 16px rgba(31, 41, 51, 0.06);
+  --focus: 0 0 0 3px #ffbf47;
+  --space: 16px;
+}
+@media (prefers-contrast: more) {
+  :root { --ink-2: #1f2933; --ink-3: #2e3a46; --line: #6b7785; --accent: #0b3570; }
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Open boot with luggage space — illustration, not a photo of this unit">
+<title>Open boot with luggage space — illustration, not a photo of this unit</title>
+<rect width="640" height="400" fill="#f4f6f8"/>
+<path d="M120 320 L120 170 L520 170 L520 320 Z" fill="#ffffff" stroke="#1f2933" stroke-width="5"/>
+<path d="M120 170 L170 70 L470 70 L520 170" fill="#e6ebf0" stroke="#1f2933" stroke-width="5"/>
+<rect x="150" y="215" width="140" height="95" rx="10" fill="#2457a6" opacity="0.85"/><rect x="305" y="240" width="110" height="70" rx="10" fill="#6c8fc7"/>
+<rect x="425" y="260" width="70" height="50" rx="8" fill="#9db4da"/><rect x="200" y="205" width="40" height="12" rx="4" fill="#1f2933"/>
+<rect x="0" y="366" width="640" height="34" fill="#ffffff" opacity="0.92"/>
+<text x="16" y="388" font-family="Noto Sans, Segoe UI, sans-serif" font-size="15" fill="#6b7785">Illustration — not a photo of this unit · Open boot with luggage space</text>
+</svg>

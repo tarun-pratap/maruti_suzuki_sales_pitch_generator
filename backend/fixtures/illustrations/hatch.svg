@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Hatchback — illustration, not a photo of this unit">
+<title>Hatchback — illustration, not a photo of this unit</title>
+<rect width="640" height="400" fill="#f4f6f8"/>
+<line x1="40" y1="334" x2="600" y2="334" stroke="#c9d1da" stroke-width="4"/><path d="M80 300 L80 225 Q88 205 125 200 L200 150 Q215 138 245 138 L410 138 Q440 140 470 175 L520 205 Q550 212 552 232 L552 300 Z" fill="#ffffff" stroke="#1f2933" stroke-width="5" stroke-linejoin="round"/><path d="M215 160 L250 150 L325 150 L325 198 L190 198 Z M340 150 L408 150 Q428 152 448 178 L462 198 L340 198 Z" fill="#cfe0f5" stroke="#1f2933" stroke-width="3"/><circle cx="175" cy="300" r="34" fill="#1f2933"/><circle cx="175" cy="300" r="19" fill="#9aa5b1"/><circle cx="175" cy="300" r="6" fill="#1f2933"/><circle cx="450" cy="300" r="34" fill="#1f2933"/><circle cx="450" cy="300" r="19" fill="#9aa5b1"/><circle cx="450" cy="300" r="6" fill="#1f2933"/>
+<rect x="0" y="366" width="640" height="34" fill="#ffffff" opacity="0.92"/>
+<text x="16" y="388" font-family="Noto Sans, Segoe UI, sans-serif" font-size="15" fill="#6b7785">Illustration — not a photo of this unit · Hatchback</text>
+</svg>

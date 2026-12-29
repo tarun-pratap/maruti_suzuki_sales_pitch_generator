@@ -1,0 +1,15 @@
+{
+  "_notice": "FICTIONAL second dealer for isolation tests. No shared permissions with the Noida demo dealer.",
+  "reference_date": "2026-12-27",
+  "dealer": {"code": "TEST-DEALER-B", "name": "Test Dealer B (fictional, isolation tests)"},
+  "vehicles": [
+    {
+      "vehicle": {"stock_id": "TB-001", "model": "Brezza", "variant": "ZXi", "manufacture_year": 2022, "odometer_km": 41000,
+                  "odometer_date": "2026-12-10", "fuel": "cng", "cng_origin": "factory", "gearbox": "manual", "owner_count": 1,
+                  "owner_count_doc_ref": "RC-B-1", "drive_clearance": "cleared"},
+      "documents": [{"kind": "cng_rc_endorsement", "status": "clear"}, {"kind": "cng_cylinder_test", "status": "clear"}],
+      "quote": {"quote_date": "2026-12-20", "valid_until": "2027-01-10",
+                "lines": [{"kind": "vehicle", "label_en": "Vehicle", "amount_inr": 799000}]}
+    }
+  ]
+}

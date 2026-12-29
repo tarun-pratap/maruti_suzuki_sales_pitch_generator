@@ -1,0 +1,52 @@
+# FICTIONAL, PROVISIONAL demo passages. Not official Maruti Suzuki or True Value policy.
+# Each passage: id, version, dealer (null = platform-wide; code = dealer-scoped), topic, lang, status,
+# effective_from/to (relative days from reference date), eligibility.
+passages:
+  - {id: POL-WAR-EN-1, version: 1, dealer: NOIDA-DEMO, topic: warranty, lang: en-IN, status: approved, from: -400, to: null,
+     eligibility: {programme: true_value},
+     title: "Demo warranty programme — general terms",
+     body: "The demo dealer warranty covers listed engine and gearbox parts for the months and kilometres printed on the individual car's coverage record, whichever ends first. Wear items such as tyres, brake pads, clutch plates and bulbs are excluded. A claim requires an inspection at the dealership. These are general terms; whether a specific car is covered depends only on that car's own coverage record."}
+  - {id: POL-WAR-HI-1, version: 1, dealer: NOIDA-DEMO, topic: warranty, lang: hi-IN, status: approved, from: -400, to: null,
+     eligibility: {programme: true_value},
+     title: "डेमो वारंटी कार्यक्रम — सामान्य शर्तें",
+     body: "डेमो डीलर वारंटी में इंजन और गियरबॉक्स के सूचीबद्ध पुर्ज़े, कार के अपने कवरेज रिकॉर्ड पर लिखे महीनों और किलोमीटर तक कवर होते हैं, जो पहले पूरा हो। टायर, ब्रेक पैड, क्लच प्लेट और बल्ब जैसे घिसने वाले पुर्ज़े शामिल नहीं हैं। क्लेम के लिए डीलरशिप पर जाँच ज़रूरी है। ये सामान्य शर्तें हैं; कोई कार कवर है या नहीं, यह सिर्फ़ उसी कार के कवरेज रिकॉर्ड से तय होता है।"}
+  - {id: POL-WAR-EN-0, version: 1, dealer: NOIDA-DEMO, topic: warranty, lang: en-IN, status: approved, from: -900, to: -401,
+     eligibility: {programme: true_value},
+     title: "EXPIRED demo warranty terms (test fixture)",
+     body: "Expired terms that must never be retrieved: unlimited kilometre coverage for all parts."}
+  - {id: POL-WAR-EN-DRAFT, version: 1, dealer: NOIDA-DEMO, topic: warranty, lang: en-IN, status: draft, from: -10, to: null,
+     title: "DRAFT warranty terms (test fixture)",
+     body: "Draft terms that must never be retrieved: lifetime warranty on everything."}
+  - {id: POL-WAR-EN-B, version: 1, dealer: TEST-DEALER-B, topic: warranty, lang: en-IN, status: approved, from: -400, to: null,
+     title: "Other dealer's warranty terms (test fixture)",
+     body: "Dealer B terms that must never ground a Noida response: three-year coverage on all parts."}
+  - {id: POL-REF-EN-1, version: 1, dealer: null, topic: refurbishment, lang: en-IN, status: approved, from: -400, to: null,
+     title: "What the quote covers",
+     body: "Work marked completed or approved before delivery in a car's job records is part of the quoted price unless the record says the buyer pays. Optional repairs listed with an estimate are the buyer's choice and are not in the quote. Insurance and any pending amounts are shown separately until confirmed."}
+  - {id: POL-REF-HI-1, version: 1, dealer: null, topic: refurbishment, lang: hi-IN, status: approved, from: -400, to: null,
+     title: "कोटेशन में क्या शामिल है",
+     body: "कार के जॉब रिकॉर्ड में जो काम पूरा हो चुका है या डिलीवरी से पहले के लिए मंज़ूर है, वह कोटेशन की क़ीमत में शामिल है, जब तक रिकॉर्ड में ग्राहक के भुगतान की बात न लिखी हो। अनुमान के साथ लिखी वैकल्पिक मरम्मत ग्राहक की मर्ज़ी पर है और कोटेशन में शामिल नहीं है। बीमा और बाकी तय न हुई राशियाँ पुष्टि होने तक अलग दिखाई जाती हैं।"}
+  - {id: POL-SELL-EN-1, version: 1, dealer: null, topic: seller_reason, lang: en-IN, status: approved, from: -400, to: null,
+     title: "Reason for sale",
+     body: "The dealership shares a previous owner's reason for selling only when it is documented and approved for display. Otherwise the reason is not available, and staff can show the car's own documented history instead."}
+  - {id: POL-SELL-HI-1, version: 1, dealer: null, topic: seller_reason, lang: hi-IN, status: approved, from: -400, to: null,
+     title: "बेचने की वजह",
+     body: "डीलरशिप पिछले मालिक की बेचने की वजह तभी बताती है जब वह दर्ज हो और दिखाने की मंज़ूरी हो। वरना वजह उपलब्ध नहीं है, और स्टाफ़ कार का दर्ज इतिहास दिखा सकता है।"}
+  - {id: POL-INSP-EN-1, version: 1, dealer: null, topic: inspection, lang: en-IN, status: approved, from: -400, to: null,
+     title: "Seeing inspection records",
+     body: "Customers can ask to see dated inspection notes and photographs of a specific area, such as the underbody. If no record exists for that area, staff flag it for inspection rather than describe its condition."}
+  - {id: POL-INSP-HI-1, version: 1, dealer: null, topic: inspection, lang: hi-IN, status: approved, from: -400, to: null,
+     title: "जाँच के रिकॉर्ड देखना",
+     body: "ग्राहक किसी ख़ास हिस्से, जैसे अंडरबॉडी, के तारीख़ वाले जाँच नोट और फ़ोटो देखने को कह सकते हैं। अगर उस हिस्से का रिकॉर्ड नहीं है, तो स्टाफ़ उसकी हालत बताने के बजाय जाँच के लिए दर्ज करता है।"}
+  - {id: POL-PRICE-EN-1, version: 1, dealer: null, topic: pricing, lang: en-IN, status: approved, from: -400, to: null,
+     title: "Comparing quotes",
+     body: "When comparing two cars, compare like for like: the vehicle amount, mandatory fees, completed and approved work included in each quote, and pending amounts. Staff do not describe another seller's car, condition or margin."}
+  - {id: POL-PRICE-HI-1, version: 1, dealer: null, topic: pricing, lang: hi-IN, status: approved, from: -400, to: null,
+     title: "कोटेशन की तुलना",
+     body: "दो कारों की तुलना करते समय बराबर चीज़ें मिलाएँ: वाहन की राशि, ज़रूरी शुल्क, हर कोटेशन में शामिल पूरा या मंज़ूर काम, और बाकी राशियाँ। स्टाफ़ किसी दूसरे विक्रेता की कार, हालत या मार्जिन के बारे में नहीं बताता।"}
+aliases:
+  warranty: [warranty, guarantee, coverage, वारंटी, गारंटी, kavar, "warranty kitni"]
+  refurbishment: [kharcha, kharch, paise, spend, expense, खर्च, ख़र्च, पैसे, repair, tyre, battery, "after buying"]
+  seller_reason: ["why did the owner sell", "why sell", "reason for sale", "kyun becha", "kyu becha", "क्यों बेची", "क्यों बेचा", "बेचने की वजह"]
+  inspection: [underbody, inspection, "neeche", अंडरबॉडी, जाँच, "show me"]
+  pricing: ["costs more", mehenga, mehengi, महंगी, महंगा, "price", cheaper, "other car"]

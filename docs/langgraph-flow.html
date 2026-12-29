@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>True Value — pitch workflow (LangGraph)</title>
+<style>
+  body { margin:0; font-family: 'Segoe UI', system-ui, Arial, sans-serif; background:#f6f8fa; color:#1f2933; }
+  main { max-width:1240px; margin:0 auto; padding:20px 16px 40px; }
+  h1 { font-size:1.5rem; margin:0 0 4px; }
+  p.sub { margin:0 0 14px; color:#4b5865; }
+  .legend { display:flex; flex-wrap:wrap; gap:8px 18px; margin:0 0 12px; font-size:.9rem; }
+  .legend span { display:inline-flex; align-items:center; gap:6px; }
+  .sw { width:18px; height:14px; border-radius:4px; border:1.6px solid; display:inline-block; }
+  .card { background:#fff; border:1px solid #d9dee3; border-radius:12px; padding:8px; overflow:auto; }
+  svg { width:100%; height:auto; min-width:900px; display:block; }
+  .t { font: 700 14px 'Segoe UI', Arial, sans-serif; }
+  .s { font: 400 11.5px 'Segoe UI', Arial, sans-serif; }
+  .l { font: 600 11.5px 'Segoe UI', Arial, sans-serif; paint-order: stroke; stroke:#fff; stroke-width:4px; }
+  h2 { font-size:1.1rem; margin:22px 0 6px; }
+  table { border-collapse:collapse; width:100%; background:#fff; border:1px solid #d9dee3; border-radius:8px; font-size:.92rem; }
+  th, td { text-align:left; padding:7px 10px; border-bottom:1px solid #e6e9ec; vertical-align:top; }
+  th { background:#eef2f6; }
+  @media print { body { background:#fff; } .card { border:0; } }
+</style></head>
+<body><main>
+<h1>Pitch workflow (LangGraph)</h1>
+<p class="sub">What happens when a car is opened, a customer remark arrives, or the language or wording is changed. Fictional demo. Source: <code>backend/app/modules/ai/graph/build.py</code></p>
+<div class="legend">
+  <span><i class="sw" style="background:#e3edff;border-color:#1a4b94"></i> Calls OpenAI</span>
+  <span><i class="sw" style="background:#f3f5f7;border-color:#6b7785"></i> Plain code</span>
+  <span><i class="sw" style="background:#fff3df;border-color:#b7791f;border-style:dashed"></i> Run stops here (■)</span>
+  <span><i class="sw" style="background:#fbe9e7;border-color:#8a2a1d"></i> Fail closed</span>
+  <span><i class="sw" style="background:#e6f4ea;border-color:#1e6b3a"></i> Saved</span>
+</div>
+<div class="card">
+<svg viewBox="0 0 1200 1180" role="img" aria-label="LangGraph flow of the pitch workflow">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+<path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/></marker></defs>
+<rect x="545.0" y="17.0" width="110" height="34" rx="17" fill="#ffffff" stroke="#1f2933" stroke-width="1.6"/>
+<text x="600" y="39" text-anchor="middle" class="t" fill="#1f2933">START</text>
+<rect x="475.0" y="83.0" width="250" height="54" rx="10" fill="#f3f5f7" stroke="#6b7785" stroke-width="1.6"/>
+<text x="600" y="108" text-anchor="middle" class="t" fill="#1f2933">load_context</text>
+<text x="600" y="125" text-anchor="middle" class="s" fill="#1f2933">car · needs · language · prior revision</text>
+<path d="M600 51 V83" fill="none" stroke="#445" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M475 110 H120 V212" fill="none" stroke="#445" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="300" y="100" text-anchor="middle" class="l" fill="#445">intent = interpret</text>
+<rect x="20.0" y="212.0" width="200" height="56" rx="10" fill="#e3edff" stroke="#1a4b94" stroke-width="1.6"/>
+<text x="120" y="238" text-anchor="middle" class="t" fill="#0f2f63">interpret_needs</text>
+<text x="120" y="255" text-anchor="middle" class="s" fill="#0f2f63">dictation / typed summary</text>
+<path d="M120 268 V312" fill="none" stroke="#445" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="20.0" y="312.0" width="200" height="56" rx="10" fill="#fff3df" stroke="#b7791f" stroke-width="1.6"/>
+<text x="120" y="331" text-anchor="middle" class="t" fill="#6b3d00">■ stop</text>
+<text x="120" y="348" text-anchor="middle" class="s" fill="#6b3d00">suggested fields shown;</text>
+<text x="120" y="362" text-anchor="middle" class="s" fill="#6b3d00">DSE must confirm</text>
+<path d="M475 120 H360 V212" fill="none" stroke="#445" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="420" y="138" text-anchor="middle" class="l" fill="#445">intent = objection</text>
+<rect x="260.0" y="212.0" width="200" height="56" rx="10" fill="#e3edff" stroke="#1a4b94" stroke-width="1.6"/>
+<text x="360" y="238" text-anchor="middle" class="t" fill="#0f2f63">classify_objection</text>
+<text x="360" y="255" text-anchor="middle" class="s" fill="#0f2f63">free text only (chips skip this)</text>
+<path d="M360 268 V312" fill="none" stroke="#445" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="260.0" y="312.0" width="200" height="56" rx="10" fill="#f3f5f7" stroke="#6b7785" stroke-width="1.6"/>
+<text x="360" y="338" text-anchor="middle" class="t" fill="#1f2933">route_objection_effects</text>
+<text x="360" y="355" text-anchor="middle" class="s" fill="#1f2933">deterministic side effects</text>
+<path d="M360 368 V412" fill="none" stroke="#445" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="215.0" y="414.0" width="290" height="128" rx="10" fill="#fff3df" stroke="#b7791f" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="227.0" y="436.0" class="t" fill="#6b3d00">■ these stop here</text>
+<text x="227.0" y="456.0" class="s" fill="#6b3d00">language → switch language</text>
+<text x="227.0" y="472.0" class="s" fill="#6b3d00">constraint change → confirm needs</text>
+<text x="227.0" y="488.0" class="s" fill="#6b3d00">fact challenge, no item → review</text>
+<text x="227.0" y="504.0" class="s" fill="#6b3d00">‘show underbody’ → open records</text>
+<text x="227.0" y="520.0" class="s" fill="#6b3d00">(or flag the car for inspection)</text>
+<path d="M460 340 H795" fill="none" stroke="#445" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="550" y="326" text-anchor="middle" class="l" fill="#445">cost · price · seller reason</text><text x="550" y="360" text-anchor="middle" class="l" fill="#445">(concern is saved)</text>
+<path d="M640 137 V412" fill="none" stroke="#445" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="650" y="190" text-anchor="start" class="l" fill="#445">intent = edit / language</text>
+<rect x="540.0" y="412.0" width="200" height="56" rx="10" fill="#f3f5f7" stroke="#6b7785" stroke-width="1.6"/>
+<text x="640" y="438" text-anchor="middle" class="t" fill="#1f2933">reuse_selection</text>
+<text x="640" y="455" text-anchor="middle" class="s" fill="#1f2933">same highlights as last revision</text>
+<path d="M725 110 H900 V313" fill="none" stroke="#445" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="905" y="190" text-anchor="start" class="l" fill="#445">intent = generate</text>
+<rect x="795.0" y="313.0" width="210" height="54" rx="10" fill="#f3f5f7" stroke="#6b7785" stroke-width="1.6"/>
+<text x="900" y="338" text-anchor="middle" class="t" fill="#1f2933">check_eligibility</text>
+<text x="900" y="355" text-anchor="middle" class="s" fill="#1f2933">fit · quote · sale status</text>
+<path d="M1005 340 H1035" fill="none" stroke="#8a2a1d" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="1040.0" y="280.0" width="150" height="120" rx="10" fill="#fff3df" stroke="#b7791f" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1052.0" y="302.0" class="t" fill="#6b3d00">■ factual view</text>
+<text x="1052.0" y="322.0" class="s" fill="#6b3d00">mismatch,</text>
+<text x="1052.0" y="338.0" class="s" fill="#6b3d00">unknown hard need,</text>
+<text x="1052.0" y="354.0" class="s" fill="#6b3d00">unavailable or</text>
+<text x="1052.0" y="370.0" class="s" fill="#6b3d00">sale blocked</text>
+<path d="M900 367 V413" fill="none" stroke="#445" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="785.0" y="413.0" width="230" height="54" rx="10" fill="#f3f5f7" stroke="#6b7785" stroke-width="1.6"/>
+<text x="900" y="431" text-anchor="middle" class="t" fill="#1f2933">prepare_evidence</text>
+<text x="900" y="448" text-anchor="middle" class="s" fill="#1f2933">rank verified facts → shortlist of 8</text>
+<text x="900" y="462" text-anchor="middle" class="s" fill="#1f2933">+ retrieve policy (if a topic applies)</text>
+<path d="M900 467 V513" fill="none" stroke="#445" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="795.0" y="513.0" width="210" height="54" rx="10" fill="#e3edff" stroke="#1a4b94" stroke-width="1.6"/>
+<text x="900" y="538" text-anchor="middle" class="t" fill="#0f2f63">select_hooks</text>
+<text x="900" y="555" text-anchor="middle" class="s" fill="#0f2f63">picks up to 5 of the 8</text>
+<path d="M900 567 V613" fill="none" stroke="#445" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="785.0" y="613.0" width="230" height="54" rx="10" fill="#f3f5f7" stroke="#6b7785" stroke-width="1.6"/>
+<text x="900" y="631" text-anchor="middle" class="t" fill="#1f2933">check_selection</text>
+<text x="900" y="648" text-anchor="middle" class="s" fill="#1f2933">drop off-list keys · lead guard</text>
+<text x="900" y="662" text-anchor="middle" class="s" fill="#1f2933">puts the buyer’s concern first</text>
+<path d="M900 667 V700 H830 V728" fill="none" stroke="#445" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M640 468 V700 H710 V728" fill="none" stroke="#445" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="635.0" y="728.0" width="270" height="64" rx="10" fill="#e3edff" stroke="#1a4b94" stroke-width="1.6"/>
+<text x="770" y="751" text-anchor="middle" class="t" fill="#0f2f63">compose</text>
+<text x="770" y="768" text-anchor="middle" class="s" fill="#0f2f63">cards · story · spoken opening · DSE cues</text>
+<text x="770" y="782" text-anchor="middle" class="s" fill="#0f2f63">· reply to remark (figures as placeholders)</text>
+<path d="M770 792 V843" fill="none" stroke="#445" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="625.0" y="844.0" width="290" height="72" rx="10" fill="#f3f5f7" stroke="#6b7785" stroke-width="1.6"/>
+<text x="770" y="864" text-anchor="middle" class="t" fill="#1f2933">validate</text>
+<text x="770" y="881" text-anchor="middle" class="s" fill="#1f2933">1. code checks: numbers, tyre counts, status,</text>
+<text x="770" y="895" text-anchor="middle" class="s" fill="#1f2933">cost wording, banned claims</text>
+<text x="770" y="909" text-anchor="middle" class="s" fill="#1f2933">2. semantic_check — separate small model</text>
+<rect x="305.0" y="851.0" width="190" height="58" rx="10" fill="#f3f5f7" stroke="#6b7785" stroke-width="1.6"/>
+<text x="400" y="878" text-anchor="middle" class="t" fill="#1f2933">repair</text>
+<text x="400" y="895" text-anchor="middle" class="s" fill="#1f2933">error list added, ONE retry</text>
+<path d="M625 880 H495" fill="none" stroke="#b7791f" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="560" y="870" text-anchor="middle" class="l" fill="#b7791f">1st failure</text>
+<path d="M400 851 V760 H635" fill="none" stroke="#b7791f" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="975.0" y="848.0" width="200" height="64" rx="10" fill="#fbe9e7" stroke="#8a2a1d" stroke-width="1.6"/>
+<text x="1075" y="871" text-anchor="middle" class="t" fill="#6b1d12">suppress_or_fail</text>
+<text x="1075" y="888" text-anchor="middle" class="s" fill="#6b1d12">drop unsupported parts,</text>
+<text x="1075" y="902" text-anchor="middle" class="s" fill="#6b1d12">or fail closed</text>
+<path d="M915 880 H975" fill="none" stroke="#8a2a1d" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="945" y="870" text-anchor="middle" class="l" fill="#8a2a1d">2nd failure</text>
+<rect x="625.0" y="1011.0" width="290" height="58" rx="10" fill="#e6f4ea" stroke="#1e6b3a" stroke-width="1.6"/>
+<text x="770" y="1038" text-anchor="middle" class="t" fill="#14502a">save_and_present</text>
+<text x="770" y="1055" text-anchor="middle" class="s" fill="#14502a">only if needs and car are unchanged</text>
+<path d="M770 916 V1011" fill="none" stroke="#1e6b3a" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="770" y="950" text-anchor="start" class="l" fill="#1e6b3a">no errors</text>
+<path d="M1075 912 V1040 H915" fill="none" stroke="#8a2a1d" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M770 1069 V1112" fill="none" stroke="#445" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="605.0" y="1119.0" width="330" height="38" rx="19" fill="#ffffff" stroke="#1f2933" stroke-width="1.6"/>
+<text x="770" y="1143" text-anchor="middle" class="t" fill="#1f2933">■ saved · or ‘stale’ if needs changed meanwhile</text>
+<rect x="950.0" y="1119.0" width="250" height="38" rx="19" fill="#fbe9e7" stroke="#8a2a1d" stroke-width="1.6"/>
+<text x="1075" y="1143" text-anchor="middle" class="t" fill="#6b1d12">■ fail closed: nothing shown</text>
+<path d="M1075 1040 V1099" fill="none" stroke="#8a2a1d" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<rect x="15.0" y="715.0" width="270" height="150" rx="10" fill="#fff3df" stroke="#b7791f" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="27.0" y="737.0" class="t" fill="#6b3d00">Before the graph starts</text>
+<text x="27.0" y="757.0" class="s" fill="#6b3d00">Fact challenge: the disputed fact</text>
+<text x="27.0" y="773.0" class="s" fill="#6b3d00">is put on hold first (all DSEs),</text>
+<text x="27.0" y="789.0" class="s" fill="#6b3d00">then the run continues as a</text>
+<text x="27.0" y="805.0" class="s" fill="#6b3d00">normal ‘generate’ without it.</text>
+<text x="27.0" y="821.0" class="s" fill="#6b3d00">Runs in a background task,</text>
+<text x="27.0" y="837.0" class="s" fill="#6b3d00">180 s overall timeout.</text>
+<rect x="15.0" y="920.0" width="270" height="160" rx="10" fill="#f3f5f7" stroke="#6b7785" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="27.0" y="942.0" class="t" fill="#1f2933">Safety rules</text>
+<text x="27.0" y="962.0" class="s" fill="#1f2933">• AI only picks from a code-made list</text>
+<text x="27.0" y="978.0" class="s" fill="#1f2933">• AI never writes numbers;</text>
+<text x="27.0" y="994.0" class="s" fill="#1f2933">  the backend fills every figure</text>
+<text x="27.0" y="1010.0" class="s" fill="#1f2933">• Any AI error stops the run</text>
+<text x="27.0" y="1026.0" class="s" fill="#1f2933">• One repair only, never a loop</text>
+<text x="27.0" y="1042.0" class="s" fill="#1f2933">• Late results never overwrite</text>
+<text x="27.0" y="1058.0" class="s" fill="#1f2933">  newer needs</text>
+</svg></div>
+<h2>The five OpenAI calls</h2>
+<table>
+<tr><th>Call</th><th>Model tier</th><th>Used in</th><th>When</th></tr>
+<tr><td>interpret_needs</td><td>fast</td><td>interpret_needs</td><td>Dictation or typed summary → suggested fields</td></tr>
+<tr><td>classify_objection</td><td>fast</td><td>classify_objection</td><td>Free-text customer remark (chips are mapped in code)</td></tr>
+<tr><td>select_hooks</td><td>capable</td><td>select_hooks</td><td>New pitch, concern chip, remark, factual challenge</td></tr>
+<tr><td>compose</td><td>capable</td><td>compose</td><td>Every pitch, language switch and wording edit; once more on repair</td></tr>
+<tr><td>semantic_check</td><td>fast</td><td>validate</td><td>After every compose; checks each sentence against only its cited evidence</td></tr>
+</table>
+<h2>Calls per action</h2>
+<table>
+<tr><th>Action</th><th>Calls</th></tr>
+<tr><td>Open a car (first pitch), concern chip, factual challenge</td><td>select_hooks → compose → semantic_check (3)</td></tr>
+<tr><td>Free-text remark</td><td>classify_objection + the 3 above (4)</td></tr>
+<tr><td>Language switch, ‘Shorter’, ‘Warmer’ and other edits</td><td>compose → semantic_check (2), same highlights reused</td></tr>
+<tr><td>Dictation ‘Suggest fields’</td><td>interpret_needs (1)</td></tr>
+<tr><td>A draft fails validation</td><td>+1 compose, +1 semantic_check, then it either passes or fails closed</td></tr>
+</table>
+</main></body></html>

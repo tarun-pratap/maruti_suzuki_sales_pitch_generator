@@ -1,0 +1,49 @@
+# True Value AI Sales Copilot — local-first stack (fictional demo). No public deployment.
+# Ports bind to 127.0.0.1 by default. See scripts/enable-lan.ps1 for deliberate LAN access.
+name: truevalue
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: truevalue
+      POSTGRES_PASSWORD: truevalue   # local demo-only credential
+      POSTGRES_DB: truevalue
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./scripts/db-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U truevalue -d truevalue"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+psycopg://truevalue:truevalue@db:5432/truevalue
+      MEDIA_ROOT: /data/media
+      FRONTEND_DIST: /app/frontend/dist
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${APP_BIND:-127.0.0.1}:8000:8000"
+    volumes:
+      - media:/data/media
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health/ready')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
+  media:

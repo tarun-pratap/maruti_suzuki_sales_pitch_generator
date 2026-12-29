@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Underbody guard and rails — illustration, not a photo of this unit">
+<title>Underbody guard and rails — illustration, not a photo of this unit</title>
+<rect width="640" height="400" fill="#f4f6f8"/>
+<rect x="70" y="110" width="500" height="190" rx="24" fill="#d9dfe6" stroke="#1f2933" stroke-width="5"/>
+<rect x="110" y="130" width="22" height="150" fill="#1f2933"/><rect x="508" y="130" width="22" height="150" fill="#1f2933"/>
+<rect x="230" y="160" width="180" height="90" rx="12" fill="#ffffff" stroke="#1f2933" stroke-width="4"/>
+<path d="M255 190 l40 6 M270 215 l55 -4 M300 235 l30 2" stroke="#6b7785" stroke-width="3"/>
+<text x="232" y="150" font-family="Noto Sans, Segoe UI, sans-serif" font-size="16" fill="#1f2933">guard</text><text x="86" y="320" font-family="Noto Sans, Segoe UI, sans-serif" font-size="16" fill="#1f2933">rails</text>
+<rect x="0" y="366" width="640" height="34" fill="#ffffff" opacity="0.92"/>
+<text x="16" y="388" font-family="Noto Sans, Segoe UI, sans-serif" font-size="15" fill="#6b7785">Illustration — not a photo of this unit · Underbody guard and rails</text>
+</svg>

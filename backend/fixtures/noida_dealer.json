@@ -1,0 +1,1318 @@
+{
+  "_notice": "FICTIONAL DEMO DATA. Not live listings, market valuations, official equipment specifications or dealer commitments. Dates are relative to reference_date and are shifted by the loader to the configured REFERENCE_DATE.",
+  "reference_date": "2026-12-27",
+  "dealer": {
+    "code": "NOIDA-DEMO",
+    "name": "True Value Demo Showroom, Noida (fictional)"
+  },
+  "vehicles": [
+    {
+      "vehicle": {
+        "stock_id": "TV-001",
+        "model": "Brezza",
+        "variant": "VXi S-CNG",
+        "manufacture_year": 2023,
+        "manufacture_month": 3,
+        "registration_date": "2023-04-10",
+        "odometer_km": 36420,
+        "odometer_date": "2026-12-15",
+        "fuel": "cng",
+        "cng_origin": "factory",
+        "gearbox": "manual",
+        "owner_count": 1,
+        "owner_count_doc_ref": "RC-SCAN-001",
+        "previous_usage": "private",
+        "colour": "Pearl Arctic White",
+        "sales_status": "eligible",
+        "drive_clearance": "pending",
+        "drive_clearance_note": "Awaiting CNG cylinder record and insurance verification.",
+        "delivery_readiness": "pending",
+        "accident_history": {
+          "status": "unavailable"
+        },
+        "drive_clearance_note_hi": "सीएनजी सिलेंडर रिकॉर्ड और बीमा सत्यापन का इंतज़ार है।"
+      },
+      "findings": [
+        {
+          "id": "FND-12",
+          "component": "rear_bumper",
+          "area": "exterior",
+          "description_en": "light scuff on the lower edge",
+          "description_hi": "निचले किनारे पर हल्की खरोंच",
+          "severity_as_recorded": "cosmetic",
+          "stage": "acquisition",
+          "observed_on": "2026-12-12",
+          "result": "defect",
+          "disposition": "sold_as_seen",
+          "photo_ids": [
+            "M-001-4"
+          ]
+        },
+        {
+          "id": "FND-13",
+          "component": "front_bumper",
+          "area": "exterior",
+          "description_en": "paint chip near the number plate",
+          "description_hi": "नंबर प्लेट के पास पेंट उखड़ा",
+          "severity_as_recorded": "cosmetic",
+          "stage": "acquisition",
+          "observed_on": "2026-12-12",
+          "result": "defect",
+          "disposition": "to_repair"
+        },
+        {
+          "id": "FND-15",
+          "component": "underbody_guard",
+          "area": "underbody",
+          "description_en": "surface marks on the guard",
+          "description_hi": "गार्ड पर सतही निशान",
+          "severity_as_recorded": "minor",
+          "stage": "acquisition",
+          "observed_on": "2026-12-12",
+          "result": "defect",
+          "disposition": "monitor",
+          "photo_ids": [
+            "M-001-6"
+          ]
+        },
+        {
+          "id": "FND-16",
+          "component": "structural_rails",
+          "area": "underbody",
+          "description_en": "no visible deformation on the inspected rails",
+          "description_hi": "जाँची गई रेल पर कोई दिखने वाला टेढ़ापन नहीं",
+          "stage": "acquisition",
+          "observed_on": "2026-12-12",
+          "result": "no_visible_issue",
+          "photo_ids": [
+            "M-001-6"
+          ]
+        },
+        {
+          "id": "FND-17",
+          "component": "boot",
+          "area": "boot",
+          "description_en": "boot floor and spare-wheel well dry and intact",
+          "description_hi": "डिक्की का फ़र्श और स्पेयर व्हील की जगह सूखी और ठीक",
+          "stage": "acquisition",
+          "observed_on": "2026-12-12",
+          "result": "ok",
+          "photo_ids": [
+            "M-001-3"
+          ]
+        }
+      ],
+      "work_items": [
+        {
+          "id": "JOB-421",
+          "component": "tyres",
+          "positions": [
+            "front_left",
+            "front_right"
+          ],
+          "action": "replaced",
+          "status": "completed",
+          "date": "2026-12-18",
+          "description_en": "front tyres replaced",
+          "description_hi": "आगे के टायर बदले गए",
+          "payer": "dealer",
+          "public_amount_inr": 5600,
+          "amount_kind": "bill",
+          "included_in_quote": true,
+          "bill_ref": "BILL-421"
+        },
+        {
+          "id": "JOB-433",
+          "finding_id": "FND-13",
+          "component": "front_bumper",
+          "action": "touch_up",
+          "status": "approved",
+          "description_en": "paint touch-up",
+          "description_hi": "पेंट टच-अप",
+          "payer": "dealer",
+          "included_in_quote": true
+        },
+        {
+          "id": "JOB-434",
+          "finding_id": "FND-12",
+          "component": "rear_bumper",
+          "action": "repaired",
+          "status": "planned",
+          "description_en": "optional scuff repair",
+          "description_hi": "खरोंच की वैकल्पिक मरम्मत",
+          "payer": "buyer",
+          "public_amount_inr": 1200,
+          "amount_kind": "estimate",
+          "optional_for_buyer": true
+        }
+      ],
+      "service_entries": [
+        {
+          "id": "SVC-7",
+          "date": "2026-10-05",
+          "odometer_km": 34000,
+          "workshop": "authorised",
+          "description_en": "Periodic service",
+          "doc_ref": "SVC-INV-7"
+        }
+      ],
+      "service_history": {
+        "coverage": "partial",
+        "coverage_note": "Only one service record supplied."
+      },
+      "equipment": [
+        {
+          "id": "EQ-3",
+          "feature": "rear_camera",
+          "present": "yes",
+          "origin": "factory",
+          "working": "pass",
+          "checked_on": "2026-12-16",
+          "evidence_ref": "CHK-EQ-3"
+        },
+        {
+          "id": "EQ-4",
+          "feature": "bluetooth",
+          "present": "yes",
+          "origin": "factory",
+          "working": "pass",
+          "checked_on": "2026-12-16",
+          "evidence_ref": "CHK-EQ-4"
+        },
+        {
+          "id": "EQ-5",
+          "feature": "split_rear_seat",
+          "present": "yes",
+          "origin": "factory",
+          "working": "pass",
+          "checked_on": "2026-12-16",
+          "evidence_ref": "CHK-EQ-5"
+        }
+      ],
+      "documents": [
+        {
+          "kind": "rc",
+          "status": "clear",
+          "as_of": "2026-12-10"
+        },
+        {
+          "kind": "hypothecation",
+          "status": "clear",
+          "as_of": "2026-12-10"
+        },
+        {
+          "kind": "challan",
+          "status": "clear",
+          "as_of": "2026-12-10"
+        },
+        {
+          "kind": "insurance",
+          "status": "pending",
+          "as_of": "2026-12-20"
+        },
+        {
+          "kind": "cng_rc_endorsement",
+          "status": "clear",
+          "as_of": "2026-12-10"
+        },
+        {
+          "kind": "cng_cylinder_test",
+          "status": "pending",
+          "as_of": "2026-12-20",
+          "note_en": "Test record requested from previous owner.",
+          "note_hi": "टेस्ट रिकॉर्ड पिछले मालिक से मँगाया गया है।"
+        }
+      ],
+      "inspections": [
+        {
+          "id": "INS-001",
+          "result": "ok",
+          "date": "2026-12-12",
+          "checkpoints": 376
+        }
+      ],
+      "certification": {
+        "status": "pending"
+      },
+      "quote": {
+        "quote_date": "2026-12-20",
+        "valid_until": "2027-01-10",
+        "lines": [
+          {
+            "kind": "vehicle",
+            "label_en": "Vehicle",
+            "label_hi": "वाहन",
+            "amount_inr": 849000
+          },
+          {
+            "kind": "rc_transfer",
+            "label_en": "RC transfer",
+            "label_hi": "आरसी ट्रांसफ़र",
+            "amount_inr": 4500
+          },
+          {
+            "kind": "insurance",
+            "label_en": "Insurance",
+            "label_hi": "बीमा",
+            "status": "pending"
+          }
+        ],
+        "inclusions_en": [
+          "Front tyres replaced (JOB-421)",
+          "Front bumper touch-up before delivery (JOB-433)"
+        ],
+        "exclusions_en": [
+          "Insurance (quote pending)",
+          "Optional rear bumper scuff repair"
+        ],
+        "inclusions_hi": [
+          "आगे के टायर बदले गए (JOB-421)",
+          "डिलीवरी से पहले सामने के बंपर पर टच-अप (JOB-433)"
+        ],
+        "exclusions_hi": [
+          "बीमा (कोटेशन बाकी)",
+          "पीछे के बंपर की खरोंच की वैकल्पिक मरम्मत"
+        ]
+      },
+      "media": [
+        {
+          "id": "M-001-1",
+          "kind": "illustration",
+          "area": "exterior",
+          "path": "illustrations/brezza.svg",
+          "caption_en": "Illustration — not a photo of this unit"
+        },
+        {
+          "id": "M-001-3",
+          "kind": "illustration",
+          "area": "boot",
+          "path": "illustrations/boot.svg",
+          "caption_en": "Boot (illustration)"
+        },
+        {
+          "id": "M-001-4",
+          "kind": "illustration",
+          "area": "damage",
+          "path": "illustrations/scuff.svg",
+          "caption_en": "Rear bumper scuff location (illustration)"
+        },
+        {
+          "id": "M-001-5",
+          "kind": "illustration",
+          "area": "tyres",
+          "path": "illustrations/tyres.svg",
+          "caption_en": "Front tyres (illustration)"
+        },
+        {
+          "id": "M-001-6",
+          "kind": "illustration",
+          "area": "underbody",
+          "path": "illustrations/underbody.svg",
+          "caption_en": "Underbody guard and rails (illustration)"
+        }
+      ],
+      "supplementary": {
+        "ac_condition": "pass",
+        "ac_checked_on": "2026-12-16"
+      }
+    },
+    {
+      "vehicle": {
+        "stock_id": "TV-002",
+        "model": "Brezza",
+        "variant": "VXi",
+        "manufacture_year": 2023,
+        "manufacture_month": 6,
+        "registration_date": "2023-07-02",
+        "odometer_km": 31600,
+        "odometer_date": "2026-12-14",
+        "fuel": "petrol",
+        "gearbox": "manual",
+        "owner_count": 1,
+        "owner_count_doc_ref": "RC-SCAN-002",
+        "previous_usage": "private",
+        "colour": "Magma Grey",
+        "drive_clearance": "cleared",
+        "delivery_readiness": "ready",
+        "accident_history": {
+          "status": "none_recorded",
+          "source": "insurer claim record"
+        }
+      },
+      "findings": [
+        {
+          "id": "FND-21",
+          "component": "exterior",
+          "area": "exterior",
+          "description_en": "exterior panels inspected; no open defects",
+          "description_hi": "बाहरी पैनल जाँचे गए; कोई खुली कमी नहीं",
+          "observed_on": "2026-12-11",
+          "result": "ok"
+        },
+        {
+          "id": "FND-22",
+          "component": "cabin",
+          "area": "cabin",
+          "description_en": "cabin inspected; no open defects",
+          "description_hi": "केबिन जाँचा गया; कोई खुली कमी नहीं",
+          "observed_on": "2026-12-11",
+          "result": "ok"
+        }
+      ],
+      "service_entries": [
+        {
+          "id": "SVC-21",
+          "date": "2024-07-10",
+          "odometer_km": 10200,
+          "workshop": "authorised",
+          "doc_ref": "SVC-INV-21"
+        },
+        {
+          "id": "SVC-22",
+          "date": "2025-07-15",
+          "odometer_km": 20900,
+          "workshop": "authorised",
+          "doc_ref": "SVC-INV-22"
+        },
+        {
+          "id": "SVC-23",
+          "date": "2026-07-20",
+          "odometer_km": 30100,
+          "workshop": "authorised",
+          "doc_ref": "SVC-INV-23"
+        }
+      ],
+      "service_history": {
+        "coverage": "complete"
+      },
+      "equipment": [
+        {
+          "id": "EQ-21",
+          "feature": "rear_camera",
+          "present": "yes",
+          "origin": "factory",
+          "working": "pass",
+          "checked_on": "2026-12-11",
+          "evidence_ref": "CHK-EQ-21"
+        },
+        {
+          "id": "EQ-22",
+          "feature": "touchscreen",
+          "present": "yes",
+          "origin": "factory",
+          "working": "pass",
+          "checked_on": "2026-12-11",
+          "evidence_ref": "CHK-EQ-22"
+        }
+      ],
+      "documents": [
+        {
+          "kind": "rc",
+          "status": "clear"
+        },
+        {
+          "kind": "hypothecation",
+          "status": "clear"
+        },
+        {
+          "kind": "challan",
+          "status": "clear"
+        },
+        {
+          "kind": "insurance",
+          "status": "clear"
+        }
+      ],
+      "inspections": [
+        {
+          "id": "INS-002",
+          "result": "ok",
+          "date": "2026-12-11"
+        }
+      ],
+      "quote": {
+        "quote_date": "2026-12-19",
+        "valid_until": "2027-01-09",
+        "lines": [
+          {
+            "kind": "vehicle",
+            "label_en": "Vehicle",
+            "label_hi": "वाहन",
+            "amount_inr": 819000
+          },
+          {
+            "kind": "rc_transfer",
+            "label_en": "RC transfer",
+            "label_hi": "आरसी ट्रांसफ़र",
+            "amount_inr": 4500
+          },
+          {
+            "kind": "insurance",
+            "label_en": "Insurance",
+            "label_hi": "बीमा",
+            "amount_inr": 27500
+          }
+        ]
+      },
+      "media": [
+        {
+          "id": "M-002-1",
+          "kind": "illustration",
+          "area": "exterior",
+          "path": "illustrations/brezza.svg",
+          "caption_en": "Illustration — not a photo of this unit"
+        }
+      ]
+    },
+    {
+      "vehicle": {
+        "stock_id": "TV-003",
+        "model": "Swift",
+        "variant": "VXi S-CNG",
+        "manufacture_year": 2022,
+        "manufacture_month": 2,
+        "registration_date": "2022-03-05",
+        "odometer_km": 67800,
+        "odometer_date": "2026-12-13",
+        "fuel": "cng",
+        "cng_origin": "factory",
+        "gearbox": "manual",
+        "owner_count": 2,
+        "owner_count_doc_ref": "RC-SCAN-003",
+        "previous_usage": "private",
+        "drive_clearance": "cleared",
+        "accident_history": {
+          "status": "unavailable"
+        }
+      },
+      "findings": [
+        {
+          "id": "FND-31",
+          "component": "rear_door_left",
+          "area": "exterior",
+          "description_en": "scuff on the rear left door",
+          "description_hi": "पीछे के बाएँ दरवाज़े पर खरोंच",
+          "observed_on": "2026-12-09",
+          "result": "defect",
+          "disposition": "sold_as_seen",
+          "photo_ids": [
+            "M-003-2"
+          ]
+        }
+      ],
+      "work_items": [
+        {
+          "id": "JOB-510",
+          "component": "battery",
+          "action": "replaced",
+          "status": "completed",
+          "date": "2026-12-05",
+          "description_en": "new battery fitted",
+          "description_hi": "नई बैटरी लगाई गई",
+          "payer": "dealer",
+          "public_amount_inr": 4900,
+          "amount_kind": "bill",
+          "included_in_quote": true,
+          "bill_ref": "INV-BAT-510"
+        }
+      ],
+      "service_entries": [
+        {
+          "id": "SVC-31",
+          "date": "2024-03-10",
+          "odometer_km": 38000,
+          "workshop": "authorised",
+          "doc_ref": "SVC-INV-31"
+        },
+        {
+          "id": "SVC-32",
+          "date": "2026-04-18",
+          "odometer_km": 61000,
+          "workshop": "independent",
+          "doc_ref": "SVC-INV-32"
+        }
+      ],
+      "service_history": {
+        "coverage": "partial"
+      },
+      "documents": [
+        {
+          "kind": "rc",
+          "status": "clear"
+        },
+        {
+          "kind": "insurance",
+          "status": "clear"
+        },
+        {
+          "kind": "cng_rc_endorsement",
+          "status": "clear"
+        },
+        {
+          "kind": "cng_cylinder_test",
+          "status": "clear",
+          "as_of": "2026-11-20"
+        }
+      ],
+      "inspections": [
+        {
+          "id": "INS-003",
+          "result": "ok",
+          "date": "2026-12-09"
+        }
+      ],
+      "quote": {
+        "quote_date": "2026-12-18",
+        "valid_until": "2027-01-08",
+        "lines": [
+          {
+            "kind": "vehicle",
+            "label_en": "Vehicle",
+            "label_hi": "वाहन",
+            "amount_inr": 545000
+          },
+          {
+            "kind": "rc_transfer",
+            "label_en": "RC transfer",
+            "label_hi": "आरसी ट्रांसफ़र",
+            "amount_inr": 3500
+          },
+          {
+            "kind": "insurance",
+            "label_en": "Insurance",
+            "label_hi": "बीमा",
+            "amount_inr": 18500
+          }
+        ]
+      },
+      "media": [
+        {
+          "id": "M-003-1",
+          "kind": "illustration",
+          "area": "exterior",
+          "path": "illustrations/hatch.svg",
+          "caption_en": "Illustration — not a photo of this unit"
+        },
+        {
+          "id": "M-003-2",
+          "kind": "illustration",
+          "area": "damage",
+          "path": "illustrations/scuff.svg",
+          "caption_en": "Rear door scuff location (illustration)"
+        }
+      ]
+    },
+    {
+      "vehicle": {
+        "stock_id": "TV-004",
+        "model": "WagonR",
+        "variant": "LXi S-CNG",
+        "manufacture_year": 2021,
+        "manufacture_month": 8,
+        "registration_date": "2021-09-14",
+        "odometer_km": 52300,
+        "odometer_date": "2026-12-10",
+        "fuel": "cng",
+        "cng_origin": "factory",
+        "gearbox": "manual",
+        "owner_count": 2,
+        "owner_count_doc_ref": "RC-SCAN-004",
+        "previous_usage": "private",
+        "drive_clearance": "cleared",
+        "accident_history": {
+          "status": "unavailable"
+        }
+      },
+      "findings": [
+        {
+          "id": "FND-41",
+          "component": "seat_driver",
+          "area": "cabin",
+          "description_en": "visible wear on the seat bolster",
+          "description_hi": "सीट के किनारे पर साफ़ दिखने वाली घिसावट",
+          "observed_on": "2026-12-08",
+          "result": "defect",
+          "disposition": "sold_as_seen",
+          "photo_ids": [
+            "M-004-2"
+          ]
+        }
+      ],
+      "service_entries": [
+        {
+          "id": "SVC-41",
+          "date": "2026-02-11",
+          "odometer_km": 47000,
+          "workshop": "authorised",
+          "doc_ref": "SVC-INV-41"
+        }
+      ],
+      "service_history": {
+        "coverage": "unknown"
+      },
+      "documents": [
+        {
+          "kind": "rc",
+          "status": "clear"
+        },
+        {
+          "kind": "insurance",
+          "status": "clear"
+        },
+        {
+          "kind": "cng_rc_endorsement",
+          "status": "clear"
+        },
+        {
+          "kind": "cng_cylinder_test",
+          "status": "clear"
+        }
+      ],
+      "quote": {
+        "quote_date": "2026-12-18",
+        "valid_until": "2027-01-08",
+        "lines": [
+          {
+            "kind": "vehicle",
+            "label_en": "Vehicle",
+            "label_hi": "वाहन",
+            "amount_inr": 435000
+          },
+          {
+            "kind": "rc_transfer",
+            "label_en": "RC transfer",
+            "label_hi": "आरसी ट्रांसफ़र",
+            "amount_inr": 3500
+          },
+          {
+            "kind": "insurance",
+            "label_en": "Insurance",
+            "label_hi": "बीमा",
+            "amount_inr": 15200
+          }
+        ]
+      },
+      "media": [
+        {
+          "id": "M-004-1",
+          "kind": "illustration",
+          "area": "exterior",
+          "path": "illustrations/tallboy.svg",
+          "caption_en": "Illustration — not a photo of this unit"
+        },
+        {
+          "id": "M-004-2",
+          "kind": "illustration",
+          "area": "cabin",
+          "path": "illustrations/seat.svg",
+          "caption_en": "Seat wear location (illustration)"
+        }
+      ]
+    },
+    {
+      "vehicle": {
+        "stock_id": "TV-005",
+        "model": "Baleno",
+        "variant": "Zeta AGS",
+        "manufacture_year": 2023,
+        "manufacture_month": 1,
+        "registration_date": "2023-02-20",
+        "odometer_km": 26800,
+        "odometer_date": "2026-12-12",
+        "fuel": "petrol",
+        "gearbox": "automatic",
+        "owner_count": 1,
+        "owner_count_doc_ref": "RC-SCAN-005",
+        "previous_usage": "private",
+        "drive_clearance": "cleared",
+        "delivery_readiness": "ready",
+        "accident_history": {
+          "status": "unavailable"
+        }
+      },
+      "findings": [
+        {
+          "id": "FND-51",
+          "component": "wheel_front_left",
+          "area": "exterior",
+          "description_en": "kerb scuff on the wheel rim",
+          "description_hi": "व्हील रिम पर कर्ब की खरोंच",
+          "observed_on": "2026-12-07",
+          "result": "defect",
+          "disposition": "sold_as_seen",
+          "photo_ids": [
+            "M-005-2"
+          ]
+        }
+      ],
+      "work_items": [
+        {
+          "id": "JOB-551",
+          "finding_id": "FND-51",
+          "component": "wheel_front_left",
+          "action": "refinished",
+          "status": "planned",
+          "description_en": "optional rim refinish",
+          "description_hi": "रिम की वैकल्पिक मरम्मत",
+          "payer": "buyer",
+          "public_amount_inr": 1800,
+          "amount_kind": "estimate",
+          "optional_for_buyer": true
+        },
+        {
+          "id": "JOB-552",
+          "component": "service",
+          "action": "serviced",
+          "status": "completed",
+          "date": "2026-12-06",
+          "description_en": "pre-sale service",
+          "description_hi": "बिक्री से पहले सर्विस",
+          "payer": "dealer",
+          "included_in_quote": true,
+          "scope": [
+            "engine oil and filter",
+            "air filter",
+            "brake inspection",
+            "coolant top-up"
+          ]
+        }
+      ],
+      "service_entries": [
+        {
+          "id": "SVC-51",
+          "date": "2026-12-06",
+          "odometer_km": 26700,
+          "workshop": "authorised",
+          "doc_ref": "SVC-INV-51"
+        }
+      ],
+      "service_history": {
+        "coverage": "partial"
+      },
+      "equipment": [
+        {
+          "id": "EQ-51",
+          "feature": "android_auto",
+          "present": "yes",
+          "origin": "factory",
+          "working": "pass",
+          "checked_on": "2026-12-07",
+          "evidence_ref": "CHK-EQ-51"
+        },
+        {
+          "id": "EQ-52",
+          "feature": "apple_carplay",
+          "present": "yes",
+          "origin": "factory",
+          "working": "pass",
+          "checked_on": "2026-12-07",
+          "evidence_ref": "CHK-EQ-52"
+        },
+        {
+          "id": "EQ-53",
+          "feature": "touchscreen",
+          "present": "yes",
+          "origin": "factory",
+          "working": "pass",
+          "checked_on": "2026-12-07",
+          "evidence_ref": "CHK-EQ-53"
+        }
+      ],
+      "documents": [
+        {
+          "kind": "rc",
+          "status": "clear"
+        },
+        {
+          "kind": "insurance",
+          "status": "clear"
+        }
+      ],
+      "inspections": [
+        {
+          "id": "INS-005",
+          "result": "ok",
+          "date": "2026-12-07"
+        }
+      ],
+      "certification": {
+        "status": "active",
+        "issued_on": "2026-12-08",
+        "valid_until": "2027-12-07",
+        "ref": "CERT-DEMO-005"
+      },
+      "coverages": [
+        {
+          "id": "COV-005",
+          "issuer": "True Value demo programme",
+          "kind": "warranty",
+          "programme": "true_value",
+          "start_date": "2026-12-08",
+          "months": 12,
+          "km_limit": 15000,
+          "end_date": "2027-12-07",
+          "limits_en": "engine and gearbox parts; wear items excluded; claims need dealer inspection",
+          "terms_ref": "POL-WAR-EN-1",
+          "verified": true,
+          "limits_hi": "इंजन और गियरबॉक्स के पुर्ज़े; घिसने वाले पुर्ज़े शामिल नहीं; क्लेम के लिए डीलर की जाँच ज़रूरी"
+        }
+      ],
+      "quote": {
+        "quote_date": "2026-12-18",
+        "valid_until": "2027-01-08",
+        "lines": [
+          {
+            "kind": "vehicle",
+            "label_en": "Vehicle",
+            "label_hi": "वाहन",
+            "amount_inr": 710000
+          },
+          {
+            "kind": "rc_transfer",
+            "label_en": "RC transfer",
+            "label_hi": "आरसी ट्रांसफ़र",
+            "amount_inr": 4000
+          },
+          {
+            "kind": "insurance",
+            "label_en": "Insurance",
+            "label_hi": "बीमा",
+            "amount_inr": 24800
+          }
+        ]
+      },
+      "media": [
+        {
+          "id": "M-005-1",
+          "kind": "illustration",
+          "area": "exterior",
+          "path": "illustrations/hatch.svg",
+          "caption_en": "Illustration — not a photo of this unit"
+        },
+        {
+          "id": "M-005-2",
+          "kind": "illustration",
+          "area": "damage",
+          "path": "illustrations/wheel.svg",
+          "caption_en": "Wheel scuff location (illustration)"
+        }
+      ]
+    },
+    {
+      "vehicle": {
+        "stock_id": "TV-006",
+        "model": "Ertiga",
+        "variant": "VXi S-CNG",
+        "manufacture_year": 2022,
+        "manufacture_month": 5,
+        "registration_date": "2022-06-18",
+        "odometer_km": 58900,
+        "odometer_date": "2026-12-14",
+        "fuel": "cng",
+        "cng_origin": "factory",
+        "gearbox": "manual",
+        "owner_count": 1,
+        "owner_count_doc_ref": "RC-SCAN-006",
+        "previous_usage": "private",
+        "drive_clearance": "cleared",
+        "accident_history": {
+          "status": "unavailable"
+        }
+      },
+      "findings": [
+        {
+          "id": "FND-61",
+          "component": "seat_rear",
+          "area": "cabin",
+          "description_en": "middle-row seats, recline and slide inspected and working",
+          "description_hi": "बीच की सीटें, झुकाव और खिसकना जाँचा गया, ठीक है",
+          "observed_on": "2026-12-10",
+          "result": "ok",
+          "photo_ids": [
+            "M-006-2"
+          ]
+        },
+        {
+          "id": "FND-62",
+          "component": "seats_third_row",
+          "area": "cabin",
+          "description_en": "third-row seats and fold mechanism inspected and working",
+          "description_hi": "तीसरी पंक्ति की सीटें और मोड़ने की व्यवस्था जाँची गई, ठीक है",
+          "observed_on": "2026-12-10",
+          "result": "ok"
+        },
+        {
+          "id": "FND-63",
+          "component": "upholstery",
+          "area": "cabin",
+          "description_en": "stains on the middle-row fabric",
+          "description_hi": "बीच की सीट के कपड़े पर दाग़",
+          "observed_on": "2026-12-10",
+          "result": "defect",
+          "disposition": "to_repair"
+        },
+        {
+          "id": "FND-64",
+          "component": "boot",
+          "area": "boot",
+          "description_en": "boot space is limited when all three rows are in use",
+          "description_hi": "तीनों पंक्तियाँ इस्तेमाल होने पर डिक्की की जगह कम रहती है",
+          "observed_on": "2026-12-10",
+          "result": "limitation"
+        }
+      ],
+      "work_items": [
+        {
+          "id": "JOB-640",
+          "finding_id": "FND-63",
+          "component": "upholstery",
+          "action": "cleaned",
+          "status": "approved",
+          "description_en": "seat fabric deep cleaning",
+          "description_hi": "सीट के कपड़े की गहरी सफ़ाई",
+          "payer": "dealer",
+          "included_in_quote": true
+        }
+      ],
+      "service_entries": [
+        {
+          "id": "SVC-61",
+          "date": "2026-09-02",
+          "odometer_km": 55000,
+          "workshop": "authorised",
+          "doc_ref": "SVC-INV-61"
+        }
+      ],
+      "service_history": {
+        "coverage": "partial"
+      },
+      "equipment": [
+        {
+          "id": "EQ-61",
+          "feature": "third_row_seats",
+          "present": "yes",
+          "origin": "factory",
+          "working": "pass",
+          "checked_on": "2026-12-10",
+          "evidence_ref": "CHK-EQ-61"
+        },
+        {
+          "id": "EQ-62",
+          "feature": "rear_ac_vents",
+          "present": "yes",
+          "origin": "factory",
+          "working": "pass",
+          "checked_on": "2026-12-10",
+          "evidence_ref": "CHK-EQ-62"
+        }
+      ],
+      "documents": [
+        {
+          "kind": "rc",
+          "status": "clear"
+        },
+        {
+          "kind": "insurance",
+          "status": "clear"
+        },
+        {
+          "kind": "cng_rc_endorsement",
+          "status": "clear"
+        },
+        {
+          "kind": "cng_cylinder_test",
+          "status": "clear"
+        }
+      ],
+      "quote": {
+        "quote_date": "2026-12-19",
+        "valid_until": "2027-01-09",
+        "lines": [
+          {
+            "kind": "vehicle",
+            "label_en": "Vehicle",
+            "label_hi": "वाहन",
+            "amount_inr": 885000
+          },
+          {
+            "kind": "rc_transfer",
+            "label_en": "RC transfer",
+            "label_hi": "आरसी ट्रांसफ़र",
+            "amount_inr": 5000
+          },
+          {
+            "kind": "insurance",
+            "label_en": "Insurance",
+            "label_hi": "बीमा",
+            "amount_inr": 29900
+          }
+        ]
+      },
+      "media": [
+        {
+          "id": "M-006-1",
+          "kind": "illustration",
+          "area": "exterior",
+          "path": "illustrations/mpv.svg",
+          "caption_en": "Illustration — not a photo of this unit"
+        },
+        {
+          "id": "M-006-2",
+          "kind": "illustration",
+          "area": "cabin",
+          "path": "illustrations/seat.svg",
+          "caption_en": "Rear seating (illustration)"
+        }
+      ]
+    },
+    {
+      "vehicle": {
+        "stock_id": "TV-007",
+        "model": "Grand Vitara",
+        "variant": "Zeta+ Hybrid",
+        "manufacture_year": 2024,
+        "manufacture_month": 4,
+        "registration_date": "2024-05-03",
+        "odometer_km": 19400,
+        "odometer_date": "2026-12-16",
+        "fuel": "hybrid",
+        "gearbox": "automatic",
+        "owner_count": 1,
+        "owner_count_doc_ref": "RC-SCAN-007",
+        "previous_usage": "demo",
+        "previous_usage_doc_ref": "DEMO-REG-007",
+        "powertrain": "strong_hybrid",
+        "drivetrain": "fwd",
+        "drive_clearance": "blocked",
+        "drive_clearance_note": "Underbody review outstanding.",
+        "accident_history": {
+          "status": "unavailable"
+        },
+        "drive_clearance_note_hi": "अंडरबॉडी की समीक्षा बाकी है।"
+      },
+      "findings": [
+        {
+          "id": "FND-71",
+          "component": "underbody",
+          "area": "underbody",
+          "description_en": "underbody review outstanding",
+          "description_hi": "अंडरबॉडी की समीक्षा बाकी",
+          "observed_on": "2026-12-15",
+          "result": "defect",
+          "disposition": "monitor",
+          "material": true
+        }
+      ],
+      "service_entries": [
+        {
+          "id": "SVC-71",
+          "date": "2025-05-10",
+          "odometer_km": 10000,
+          "workshop": "authorised",
+          "doc_ref": "SVC-INV-71"
+        }
+      ],
+      "service_history": {
+        "coverage": "complete"
+      },
+      "equipment": [
+        {
+          "id": "EQ-71",
+          "feature": "camera_360",
+          "present": "yes",
+          "origin": "factory",
+          "working": "untested"
+        }
+      ],
+      "documents": [
+        {
+          "kind": "rc",
+          "status": "clear"
+        },
+        {
+          "kind": "insurance",
+          "status": "clear"
+        }
+      ],
+      "inspections": [
+        {
+          "id": "INS-007",
+          "result": "pending"
+        }
+      ],
+      "quote": {
+        "quote_date": "2026-12-20",
+        "valid_until": "2027-01-10",
+        "lines": [
+          {
+            "kind": "vehicle",
+            "label_en": "Vehicle",
+            "label_hi": "वाहन",
+            "amount_inr": 1295000
+          },
+          {
+            "kind": "rc_transfer",
+            "label_en": "RC transfer",
+            "label_hi": "आरसी ट्रांसफ़र",
+            "amount_inr": 7500
+          },
+          {
+            "kind": "insurance",
+            "label_en": "Insurance",
+            "label_hi": "बीमा",
+            "amount_inr": 41000
+          }
+        ]
+      },
+      "media": [
+        {
+          "id": "M-007-1",
+          "kind": "illustration",
+          "area": "exterior",
+          "path": "illustrations/suv.svg",
+          "caption_en": "Illustration — not a photo of this unit"
+        }
+      ]
+    },
+    {
+      "vehicle": {
+        "stock_id": "TV-008",
+        "model": "Dzire",
+        "variant": "VXi",
+        "manufacture_year": 2020,
+        "manufacture_month": 1,
+        "registration_date": "2020-02-11",
+        "odometer_km": 89500,
+        "odometer_date": "2026-12-11",
+        "fuel": "petrol",
+        "gearbox": "manual",
+        "owner_count": 2,
+        "owner_count_doc_ref": "RC-SCAN-008",
+        "previous_usage": "private",
+        "drive_clearance": "cleared",
+        "accident_history": {
+          "status": "unavailable"
+        }
+      },
+      "findings": [
+        {
+          "id": "FND-81",
+          "component": "panel_front_right_door",
+          "area": "exterior",
+          "description_en": "dent on the door panel",
+          "description_hi": "दरवाज़े के पैनल पर डेंट",
+          "observed_on": "2026-11-28",
+          "result": "defect",
+          "disposition": "repaired"
+        }
+      ],
+      "work_items": [
+        {
+          "id": "JOB-810",
+          "finding_id": "FND-81",
+          "component": "panel_front_right_door",
+          "action": "repaired",
+          "status": "completed",
+          "date": "2026-12-03",
+          "description_en": "dent repaired and panel repainted",
+          "description_hi": "डेंट ठीक करके पैनल दोबारा पेंट किया गया",
+          "payer": "dealer",
+          "included_in_quote": true,
+          "bill_ref": "BILL-810"
+        }
+      ],
+      "paint": [
+        {
+          "panel": "panel_front_right_door",
+          "repainted": "yes",
+          "date": "2026-12-03",
+          "evidence_ref": "JOB-810"
+        }
+      ],
+      "service_entries": [
+        {
+          "id": "SVC-81",
+          "date": "2021-02-15",
+          "odometer_km": 15000,
+          "workshop": "authorised",
+          "doc_ref": "SVC-INV-81"
+        },
+        {
+          "id": "SVC-82",
+          "date": "2022-03-01",
+          "odometer_km": 31000,
+          "workshop": "authorised",
+          "doc_ref": "SVC-INV-82"
+        },
+        {
+          "id": "SVC-83",
+          "date": "2024-01-20",
+          "odometer_km": 62000,
+          "workshop": "authorised",
+          "doc_ref": "SVC-INV-83"
+        },
+        {
+          "id": "SVC-84",
+          "date": "2026-06-14",
+          "odometer_km": 86000,
+          "workshop": "authorised",
+          "doc_ref": "SVC-INV-84"
+        }
+      ],
+      "service_history": {
+        "coverage": "partial",
+        "coverage_note": "Gap between 2022 and 2024."
+      },
+      "documents": [
+        {
+          "kind": "rc",
+          "status": "clear"
+        },
+        {
+          "kind": "insurance",
+          "status": "clear"
+        }
+      ],
+      "inspections": [
+        {
+          "id": "INS-008",
+          "result": "ok",
+          "date": "2026-11-28"
+        }
+      ],
+      "quote": {
+        "quote_date": "2026-12-17",
+        "valid_until": "2027-01-07",
+        "lines": [
+          {
+            "kind": "vehicle",
+            "label_en": "Vehicle",
+            "label_hi": "वाहन",
+            "amount_inr": 410000
+          },
+          {
+            "kind": "rc_transfer",
+            "label_en": "RC transfer",
+            "label_hi": "आरसी ट्रांसफ़र",
+            "amount_inr": 3500
+          },
+          {
+            "kind": "insurance",
+            "label_en": "Insurance",
+            "label_hi": "बीमा",
+            "amount_inr": 14800
+          }
+        ]
+      },
+      "media": [
+        {
+          "id": "M-008-1",
+          "kind": "illustration",
+          "area": "exterior",
+          "path": "illustrations/sedan.svg",
+          "caption_en": "Illustration — not a photo of this unit"
+        }
+      ]
+    }
+  ]
+}

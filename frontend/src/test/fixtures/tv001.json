@@ -1,0 +1,1264 @@
+{
+ "staff": {
+  "fictional": true,
+  "locale": "en-IN",
+  "versions": {
+   "vehicle_revision": 1,
+   "pref_revision": 2,
+   "pitch_revision": null,
+   "policy_version": "pol-2026.12-1",
+   "catalogue_version": "cat-2026.12-1"
+  },
+  "identity": {
+   "stock_id": "TV-001",
+   "model": "Brezza",
+   "variant": "VXi S-CNG",
+   "year": 2023,
+   "fuel": "cng",
+   "cng_origin": "factory",
+   "gearbox": "manual",
+   "odometer_km": 36420,
+   "odometer_date": "15 Dec 2026",
+   "owner_count": 1,
+   "colour": "Pearl Arctic White",
+   "hero": {
+    "id": "M-001-1",
+    "area": "exterior",
+    "kind": "illustration",
+    "url": "/api/v1/vehicles/1/media/M-001-1",
+    "caption": "Illustration — not a photo of this unit",
+    "illustration": true
+   }
+  },
+  "availability": {
+   "available": true,
+   "status": "available",
+   "sale_blocked": false,
+   "drive_blocked": true,
+   "drive_status": "pending"
+  },
+  "price": {
+   "vehicle_inr": 849000,
+   "total_before_insurance_inr": 853500,
+   "total_all_in_inr": null,
+   "insurance_status": "pending",
+   "quote_date": "20 Dec 2026",
+   "valid_until": "10 Jan 2027",
+   "is_current": true,
+   "lines": [
+    {
+     "kind": "vehicle",
+     "label_en": "Vehicle",
+     "label_hi": "वाहन",
+     "amount_inr": 849000,
+     "status": "confirmed",
+     "mandatory": true
+    },
+    {
+     "kind": "rc_transfer",
+     "label_en": "RC transfer",
+     "label_hi": "आरसी ट्रांसफ़र",
+     "amount_inr": 4500,
+     "status": "confirmed",
+     "mandatory": true
+    },
+    {
+     "kind": "insurance",
+     "label_en": "Insurance",
+     "label_hi": "बीमा",
+     "amount_inr": null,
+     "status": "pending",
+     "mandatory": true
+    }
+   ],
+   "inclusions": [
+    "Front tyres replaced (JOB-421)",
+    "Front bumper touch-up before delivery (JOB-433)"
+   ],
+   "exclusions": [
+    "Insurance (quote pending)",
+    "Optional rear bumper scuff repair"
+   ]
+  },
+  "fit": {
+   "status": "eligible",
+   "affordability": {
+    "status": "within",
+    "basis": "before_insurance",
+    "budget_inr": 900000,
+    "compared_total_inr": 853500,
+    "remaining_inr": 46500,
+    "missing": []
+   },
+   "hard_mismatches": [],
+   "unknown_hard": [],
+   "soft_matches": [
+    {
+     "code": "model_match",
+     "params": {
+      "wanted": "Brezza",
+      "actual": "Brezza"
+     }
+    },
+    {
+     "code": "fuel_match",
+     "params": {
+      "wanted": "cng",
+      "actual": "cng"
+     }
+    },
+    {
+     "code": "budget_within",
+     "params": {
+      "remaining": 46500,
+      "basis": "before_insurance"
+     }
+    }
+   ]
+  },
+  "notices": [
+   {
+    "key": "D-DOC-CNG_CYLINDER_TEST",
+    "kind": "pending_check",
+    "severity": "material",
+    "blocks": null,
+    "component": "cng_cylinder_test",
+    "title": "CNG cylinder test record: confirmation pending",
+    "detail": "Test record requested from previous owner.",
+    "evidence_ids": [],
+    "photo_ids": [],
+    "payer": null,
+    "work_status": null
+   },
+   {
+    "key": "D-DRIVE",
+    "kind": "restriction",
+    "severity": "standard",
+    "blocks": "drive",
+    "component": null,
+    "title": "Test drive: clearance pending",
+    "detail": "Awaiting CNG cylinder record and insurance verification. A preference can be recorded; no drive is promised.",
+    "evidence_ids": [],
+    "photo_ids": [],
+    "payer": null,
+    "work_status": null
+   },
+   {
+    "key": "D-CERT",
+    "kind": "pending_check",
+    "severity": "standard",
+    "blocks": null,
+    "component": null,
+    "title": "Final certification pending",
+    "detail": null,
+    "evidence_ids": [],
+    "photo_ids": [],
+    "payer": null,
+    "work_status": null
+   },
+   {
+    "key": "D-DOC-INSURANCE",
+    "kind": "pending_check",
+    "severity": "standard",
+    "blocks": null,
+    "component": "insurance",
+    "title": "Insurance verification: confirmation pending",
+    "detail": null,
+    "evidence_ids": [],
+    "photo_ids": [],
+    "payer": null,
+    "work_status": null
+   },
+   {
+    "key": "D-QUOTE-INSURANCE",
+    "kind": "pending_check",
+    "severity": "standard",
+    "blocks": null,
+    "component": null,
+    "title": "Insurance quote pending",
+    "detail": null,
+    "evidence_ids": [],
+    "photo_ids": [],
+    "payer": null,
+    "work_status": null
+   },
+   {
+    "key": "D-ACCIDENT",
+    "kind": "unknown",
+    "severity": "standard",
+    "blocks": null,
+    "component": null,
+    "title": "Accident history: not available",
+    "detail": null,
+    "evidence_ids": [],
+    "photo_ids": [],
+    "payer": null,
+    "work_status": null
+   }
+  ],
+  "pitch": null,
+  "pitch_state": null,
+  "records": [
+   {
+    "fact_key": "R07-JOB-421",
+    "title": "Both front tyres replaced",
+    "statement": "Both front tyres were replaced on 18 Dec 2026 (job JOB-421); recorded work ₹5,600, already included in the quoted price. Other tyre positions are not covered by this record.",
+    "evidence_ids": [
+     "JOB-421",
+     "BILL-421"
+    ],
+    "photo_ids": [],
+    "observed_on": "18 Dec 2026",
+    "check": "Compare the replaced tyres with the dated job record.",
+    "depends_on": []
+   },
+   {
+    "fact_key": "R17-EQ-4",
+    "title": "Bluetooth, function-checked",
+    "statement": "This car's Bluetooth (factory-fitted) passed a function check on 16 Dec 2026.",
+    "evidence_ids": [
+     "EQ-4",
+     "CHK-EQ-4"
+    ],
+    "photo_ids": [],
+    "observed_on": "16 Dec 2026",
+    "check": "Pair the customer's phone and play a short track.",
+    "depends_on": []
+   },
+   {
+    "fact_key": "R20-EQ-3",
+    "title": "Rear parking camera, function-checked",
+    "statement": "This car's rear parking camera (factory-fitted) passed a function check on 16 Dec 2026.",
+    "evidence_ids": [
+     "EQ-3",
+     "CHK-EQ-3"
+    ],
+    "photo_ids": [],
+    "observed_on": "16 Dec 2026",
+    "check": "Select reverse with the engine on and watch the camera view together.",
+    "depends_on": []
+   },
+   {
+    "fact_key": "R22-CNG",
+    "title": "Factory-fitted CNG",
+    "statement": "The CNG system on this car is factory-fitted, as recorded on the RC. The cylinder test record still needs confirmation.",
+    "evidence_ids": [
+     "DOC-cng_rc_endorsement"
+    ],
+    "photo_ids": [],
+    "observed_on": null,
+    "check": "Open the boot and look at the factory CNG installation and its label.",
+    "depends_on": [
+     "D-DOC-CNG_CYLINDER_TEST"
+    ]
+   },
+   {
+    "fact_key": "R33-INS-001",
+    "title": "Official inspection: OK",
+    "statement": "The official inspection recorded the result 'OK' on 12 Dec 2026. This is an overall outcome, not evidence about any single component; individual findings are listed separately.",
+    "evidence_ids": [
+     "INS-001"
+    ],
+    "photo_ids": [],
+    "observed_on": "12 Dec 2026",
+    "check": null,
+    "depends_on": []
+   },
+   {
+    "fact_key": "R38-EQ-5",
+    "title": "Split-folding rear seat, function-checked",
+    "statement": "This car's split-folding rear seat (factory-fitted) passed a function check on 16 Dec 2026.",
+    "evidence_ids": [
+     "EQ-5",
+     "CHK-EQ-5"
+    ],
+    "photo_ids": [],
+    "observed_on": "16 Dec 2026",
+    "check": "Fold one part of the rear seat and load the weekend bags.",
+    "depends_on": []
+   },
+   {
+    "fact_key": "S01-AC",
+    "title": "AC function-checked",
+    "statement": "The AC passed a function check on 16 Dec 2026.",
+    "evidence_ids": [
+     "ac-check"
+    ],
+    "photo_ids": [],
+    "observed_on": "16 Dec 2026",
+    "check": null,
+    "depends_on": []
+   },
+   {
+    "fact_key": "S04-SVC-7",
+    "title": "Service at 34,000 km",
+    "statement": "A service is recorded on 5 Oct 2026 at 34,000 km at an authorised workshop. This record covers that service only.",
+    "evidence_ids": [
+     "SVC-7",
+     "SVC-INV-7"
+    ],
+    "photo_ids": [],
+    "observed_on": "5 Oct 2026",
+    "check": "Open the service record for this entry together.",
+    "depends_on": []
+   }
+  ],
+  "condition": {
+   "completed": [
+    {
+     "id": "JOB-421",
+     "component": "tyres",
+     "description": "front tyres replaced",
+     "date": "18 Dec 2026",
+     "payer": "dealer",
+     "amount_inr": 5600,
+     "amount_kind": "bill",
+     "included_in_quote": true,
+     "bill_ref": "BILL-421",
+     "finding_id": null
+    }
+   ],
+   "before_delivery": [
+    {
+     "key": "D-FND-13",
+     "kind": "commitment",
+     "severity": "standard",
+     "blocks": null,
+     "component": "front_bumper",
+     "title": "Front bumper: paint touch-up — approved before delivery, at no extra charge",
+     "detail": null,
+     "evidence_ids": [
+      "FND-13",
+      "JOB-433"
+     ],
+     "photo_ids": [],
+     "payer": "dealer",
+     "work_status": "approved"
+    }
+   ],
+   "findings": [
+    {
+     "key": "D-FND-15",
+     "kind": "limitation",
+     "severity": "standard",
+     "blocks": null,
+     "component": "underbody_guard",
+     "title": "Underbody guard: surface marks on the guard",
+     "detail": null,
+     "evidence_ids": [
+      "FND-15"
+     ],
+     "photo_ids": [
+      "M-001-6"
+     ],
+     "payer": null,
+     "work_status": null
+    }
+   ],
+   "buyer_may_pay": [
+    {
+     "key": "D-FND-12",
+     "kind": "buyer_cost",
+     "severity": "standard",
+     "blocks": null,
+     "component": "rear_bumper",
+     "title": "Rear bumper: light scuff on the lower edge — sold as seen",
+     "detail": "Optional repair at the buyer's choice and cost; estimate ₹1,200. Not part of the quote.",
+     "evidence_ids": [
+      "FND-12",
+      "JOB-434"
+     ],
+     "photo_ids": [
+      "M-001-4"
+     ],
+     "payer": "buyer",
+     "work_status": null
+    },
+    {
+     "key": "QUOTE-insurance",
+     "kind": "pending_amount",
+     "title": "Insurance — amount not yet quoted",
+     "detail": null,
+     "payer": "buyer"
+    }
+   ]
+  },
+  "details": {
+   "inspection": [
+    {
+     "id": "INS-001",
+     "result": "ok",
+     "date": "12 Dec 2026",
+     "checkpoints": 376,
+     "rating": null
+    }
+   ],
+   "underbody": {
+    "findings": [
+     {
+      "id": "FND-15",
+      "component": "underbody guard",
+      "text": "surface marks on the guard",
+      "result": "defect",
+      "date": "12 Dec 2026",
+      "photo_ids": [
+       "M-001-6"
+      ]
+     },
+     {
+      "id": "FND-16",
+      "component": "structural rails",
+      "text": "no visible deformation on the inspected rails",
+      "result": "no_visible_issue",
+      "date": "12 Dec 2026",
+      "photo_ids": [
+       "M-001-6"
+      ]
+     }
+    ],
+    "photos": [
+     {
+      "id": "M-001-6",
+      "area": "underbody",
+      "kind": "illustration",
+      "url": "/api/v1/vehicles/1/media/M-001-6",
+      "caption": "Underbody guard and rails (illustration)",
+      "illustration": true
+     }
+    ]
+   },
+   "service": {
+    "coverage": "partial",
+    "entries": [
+     {
+      "id": "SVC-7",
+      "date": "5 Oct 2026",
+      "odometer_km": 34000,
+      "workshop": "authorised"
+     }
+    ]
+   },
+   "ownership": {
+    "owner_count": 1,
+    "owner_count_confirmed": true,
+    "previous_usage": null,
+    "reason_for_sale": null
+   },
+   "documents": [
+    {
+     "kind": "rc",
+     "status": "clear",
+     "as_of": "10 Dec 2026"
+    },
+    {
+     "kind": "hypothecation",
+     "status": "clear",
+     "as_of": "10 Dec 2026"
+    },
+    {
+     "kind": "challan",
+     "status": "clear",
+     "as_of": "10 Dec 2026"
+    },
+    {
+     "kind": "insurance",
+     "status": "pending",
+     "as_of": "20 Dec 2026"
+    },
+    {
+     "kind": "cng_rc_endorsement",
+     "status": "clear",
+     "as_of": "10 Dec 2026"
+    },
+    {
+     "kind": "cng_cylinder_test",
+     "status": "pending",
+     "as_of": "20 Dec 2026"
+    }
+   ],
+   "coverage": [],
+   "certification": {
+    "status": "pending",
+    "valid_until": null
+   },
+   "equipment": [
+    {
+     "id": "EQ-3",
+     "feature": "rear parking camera",
+     "present": "yes",
+     "working": "pass",
+     "origin": "factory",
+     "checked_on": "16 Dec 2026"
+    },
+    {
+     "id": "EQ-4",
+     "feature": "Bluetooth",
+     "present": "yes",
+     "working": "pass",
+     "origin": "factory",
+     "checked_on": "16 Dec 2026"
+    },
+    {
+     "id": "EQ-5",
+     "feature": "split-folding rear seat",
+     "present": "yes",
+     "working": "pass",
+     "origin": "factory",
+     "checked_on": "16 Dec 2026"
+    }
+   ],
+   "quote": {
+    "quote_date": "2026-12-20",
+    "valid_until": "2027-01-10",
+    "is_current": true,
+    "vehicle_inr": 849000,
+    "lines": [
+     {
+      "kind": "vehicle",
+      "label_en": "Vehicle",
+      "label_hi": "वाहन",
+      "amount_inr": 849000,
+      "status": "confirmed",
+      "mandatory": true
+     },
+     {
+      "kind": "rc_transfer",
+      "label_en": "RC transfer",
+      "label_hi": "आरसी ट्रांसफ़र",
+      "amount_inr": 4500,
+      "status": "confirmed",
+      "mandatory": true
+     },
+     {
+      "kind": "insurance",
+      "label_en": "Insurance",
+      "label_hi": "बीमा",
+      "amount_inr": null,
+      "status": "pending",
+      "mandatory": true
+     }
+    ],
+    "total_before_insurance_inr": 853500,
+    "insurance_inr": null,
+    "insurance_status": "pending",
+    "total_all_in_inr": null,
+    "pending_mandatory": [
+     "insurance"
+    ],
+    "inclusions_en": [
+     "Front tyres replaced (JOB-421)",
+     "Front bumper touch-up before delivery (JOB-433)"
+    ],
+    "exclusions_en": [
+     "Insurance (quote pending)",
+     "Optional rear bumper scuff repair"
+    ],
+    "inclusions_hi": [
+     "आगे के टायर बदले गए (JOB-421)",
+     "डिलीवरी से पहले सामने के बंपर पर टच-अप (JOB-433)"
+    ],
+    "exclusions_hi": [
+     "बीमा (कोटेशन बाकी)",
+     "पीछे के बंपर की खरोंच की वैकल्पिक मरम्मत"
+    ]
+   }
+  },
+  "gallery": [
+   {
+    "id": "M-001-1",
+    "area": "exterior",
+    "kind": "illustration",
+    "url": "/api/v1/vehicles/1/media/M-001-1",
+    "caption": "Illustration — not a photo of this unit",
+    "illustration": true
+   },
+   {
+    "id": "M-001-3",
+    "area": "boot",
+    "kind": "illustration",
+    "url": "/api/v1/vehicles/1/media/M-001-3",
+    "caption": "Boot (illustration)",
+    "illustration": true
+   },
+   {
+    "id": "M-001-4",
+    "area": "damage",
+    "kind": "illustration",
+    "url": "/api/v1/vehicles/1/media/M-001-4",
+    "caption": "Rear bumper scuff location (illustration)",
+    "illustration": true
+   },
+   {
+    "id": "M-001-5",
+    "area": "tyres",
+    "kind": "illustration",
+    "url": "/api/v1/vehicles/1/media/M-001-5",
+    "caption": "Front tyres (illustration)",
+    "illustration": true
+   },
+   {
+    "id": "M-001-6",
+    "area": "underbody",
+    "kind": "illustration",
+    "url": "/api/v1/vehicles/1/media/M-001-6",
+    "caption": "Underbody guard and rails (illustration)",
+    "illustration": true
+   }
+  ],
+  "actions": {
+   "can_request_drive": false,
+   "drive_preference_only": true,
+   "can_create_proposal": false
+  },
+  "vehicle_id": 1,
+  "staff": {
+   "visit_id": 3,
+   "needs": {
+    "customer_name": null,
+    "model": "Brezza",
+    "model_strength": "prefer",
+    "budget_inr": 900000,
+    "budget_basis": "before_insurance",
+    "fuel": "cng",
+    "fuel_strength": "prefer",
+    "transmission": null,
+    "transmission_strength": "either",
+    "priority": null,
+    "concerns": [],
+    "uses": [],
+    "daily_km": null,
+    "family_size": null,
+    "timeline": null,
+    "language": "en-IN"
+   },
+   "elevator_cue": null,
+   "dse_cues": [],
+   "warnings": [],
+   "suppressed": [],
+   "selection": null,
+   "research_summary": {
+    "unknown": 19,
+    "applicable": 10,
+    "not_applicable": 11,
+    "excluded_by_policy": 4,
+    "pending_verification": 2
+   },
+   "open_tasks": 0,
+   "held_facts": [],
+   "ai_configured": false
+  }
+ },
+ "present": {
+  "fictional": true,
+  "locale": "en-IN",
+  "versions": {
+   "vehicle_revision": 1,
+   "pref_revision": 2,
+   "pitch_revision": null,
+   "policy_version": "pol-2026.12-1",
+   "catalogue_version": "cat-2026.12-1"
+  },
+  "identity": {
+   "stock_id": "TV-001",
+   "model": "Brezza",
+   "variant": "VXi S-CNG",
+   "year": 2023,
+   "fuel": "cng",
+   "cng_origin": "factory",
+   "gearbox": "manual",
+   "odometer_km": 36420,
+   "odometer_date": "15 Dec 2026",
+   "owner_count": 1,
+   "colour": "Pearl Arctic White",
+   "hero": {
+    "id": "M-001-1",
+    "area": "exterior",
+    "kind": "illustration",
+    "url": "/api/v1/vehicles/1/media/M-001-1",
+    "caption": "Illustration — not a photo of this unit",
+    "illustration": true
+   }
+  },
+  "availability": {
+   "available": true,
+   "status": "available",
+   "sale_blocked": false,
+   "drive_blocked": true,
+   "drive_status": "pending"
+  },
+  "price": {
+   "vehicle_inr": 849000,
+   "total_before_insurance_inr": 853500,
+   "total_all_in_inr": null,
+   "insurance_status": "pending",
+   "quote_date": "20 Dec 2026",
+   "valid_until": "10 Jan 2027",
+   "is_current": true,
+   "lines": [
+    {
+     "kind": "vehicle",
+     "label_en": "Vehicle",
+     "label_hi": "वाहन",
+     "amount_inr": 849000,
+     "status": "confirmed",
+     "mandatory": true
+    },
+    {
+     "kind": "rc_transfer",
+     "label_en": "RC transfer",
+     "label_hi": "आरसी ट्रांसफ़र",
+     "amount_inr": 4500,
+     "status": "confirmed",
+     "mandatory": true
+    },
+    {
+     "kind": "insurance",
+     "label_en": "Insurance",
+     "label_hi": "बीमा",
+     "amount_inr": null,
+     "status": "pending",
+     "mandatory": true
+    }
+   ],
+   "inclusions": [
+    "Front tyres replaced (JOB-421)",
+    "Front bumper touch-up before delivery (JOB-433)"
+   ],
+   "exclusions": [
+    "Insurance (quote pending)",
+    "Optional rear bumper scuff repair"
+   ]
+  },
+  "fit": {
+   "status": "eligible",
+   "affordability": {
+    "status": "within",
+    "basis": "before_insurance",
+    "budget_inr": 900000,
+    "compared_total_inr": 853500,
+    "remaining_inr": 46500,
+    "missing": []
+   },
+   "hard_mismatches": [],
+   "unknown_hard": [],
+   "soft_matches": [
+    {
+     "code": "model_match",
+     "params": {
+      "wanted": "Brezza",
+      "actual": "Brezza"
+     }
+    },
+    {
+     "code": "fuel_match",
+     "params": {
+      "wanted": "cng",
+      "actual": "cng"
+     }
+    },
+    {
+     "code": "budget_within",
+     "params": {
+      "remaining": 46500,
+      "basis": "before_insurance"
+     }
+    }
+   ]
+  },
+  "notices": [
+   {
+    "key": "D-DOC-CNG_CYLINDER_TEST",
+    "kind": "pending_check",
+    "severity": "material",
+    "blocks": null,
+    "component": "cng_cylinder_test",
+    "title": "CNG cylinder test record: confirmation pending",
+    "detail": "Test record requested from previous owner.",
+    "evidence_ids": [],
+    "photo_ids": [],
+    "payer": null,
+    "work_status": null
+   },
+   {
+    "key": "D-DRIVE",
+    "kind": "restriction",
+    "severity": "standard",
+    "blocks": "drive",
+    "component": null,
+    "title": "Test drive: clearance pending",
+    "detail": "Awaiting CNG cylinder record and insurance verification. A preference can be recorded; no drive is promised.",
+    "evidence_ids": [],
+    "photo_ids": [],
+    "payer": null,
+    "work_status": null
+   },
+   {
+    "key": "D-CERT",
+    "kind": "pending_check",
+    "severity": "standard",
+    "blocks": null,
+    "component": null,
+    "title": "Final certification pending",
+    "detail": null,
+    "evidence_ids": [],
+    "photo_ids": [],
+    "payer": null,
+    "work_status": null
+   },
+   {
+    "key": "D-DOC-INSURANCE",
+    "kind": "pending_check",
+    "severity": "standard",
+    "blocks": null,
+    "component": "insurance",
+    "title": "Insurance verification: confirmation pending",
+    "detail": null,
+    "evidence_ids": [],
+    "photo_ids": [],
+    "payer": null,
+    "work_status": null
+   },
+   {
+    "key": "D-QUOTE-INSURANCE",
+    "kind": "pending_check",
+    "severity": "standard",
+    "blocks": null,
+    "component": null,
+    "title": "Insurance quote pending",
+    "detail": null,
+    "evidence_ids": [],
+    "photo_ids": [],
+    "payer": null,
+    "work_status": null
+   },
+   {
+    "key": "D-ACCIDENT",
+    "kind": "unknown",
+    "severity": "standard",
+    "blocks": null,
+    "component": null,
+    "title": "Accident history: not available",
+    "detail": null,
+    "evidence_ids": [],
+    "photo_ids": [],
+    "payer": null,
+    "work_status": null
+   }
+  ],
+  "pitch": null,
+  "pitch_state": null,
+  "records": [
+   {
+    "fact_key": "R07-JOB-421",
+    "title": "Both front tyres replaced",
+    "statement": "Both front tyres were replaced on 18 Dec 2026 (job JOB-421); recorded work ₹5,600, already included in the quoted price. Other tyre positions are not covered by this record.",
+    "evidence_ids": [
+     "JOB-421",
+     "BILL-421"
+    ],
+    "photo_ids": [],
+    "observed_on": "18 Dec 2026",
+    "check": "Compare the replaced tyres with the dated job record.",
+    "depends_on": []
+   },
+   {
+    "fact_key": "R17-EQ-4",
+    "title": "Bluetooth, function-checked",
+    "statement": "This car's Bluetooth (factory-fitted) passed a function check on 16 Dec 2026.",
+    "evidence_ids": [
+     "EQ-4",
+     "CHK-EQ-4"
+    ],
+    "photo_ids": [],
+    "observed_on": "16 Dec 2026",
+    "check": "Pair the customer's phone and play a short track.",
+    "depends_on": []
+   },
+   {
+    "fact_key": "R20-EQ-3",
+    "title": "Rear parking camera, function-checked",
+    "statement": "This car's rear parking camera (factory-fitted) passed a function check on 16 Dec 2026.",
+    "evidence_ids": [
+     "EQ-3",
+     "CHK-EQ-3"
+    ],
+    "photo_ids": [],
+    "observed_on": "16 Dec 2026",
+    "check": "Select reverse with the engine on and watch the camera view together.",
+    "depends_on": []
+   },
+   {
+    "fact_key": "R22-CNG",
+    "title": "Factory-fitted CNG",
+    "statement": "The CNG system on this car is factory-fitted, as recorded on the RC. The cylinder test record still needs confirmation.",
+    "evidence_ids": [
+     "DOC-cng_rc_endorsement"
+    ],
+    "photo_ids": [],
+    "observed_on": null,
+    "check": "Open the boot and look at the factory CNG installation and its label.",
+    "depends_on": [
+     "D-DOC-CNG_CYLINDER_TEST"
+    ]
+   },
+   {
+    "fact_key": "R33-INS-001",
+    "title": "Official inspection: OK",
+    "statement": "The official inspection recorded the result 'OK' on 12 Dec 2026. This is an overall outcome, not evidence about any single component; individual findings are listed separately.",
+    "evidence_ids": [
+     "INS-001"
+    ],
+    "photo_ids": [],
+    "observed_on": "12 Dec 2026",
+    "check": null,
+    "depends_on": []
+   },
+   {
+    "fact_key": "R38-EQ-5",
+    "title": "Split-folding rear seat, function-checked",
+    "statement": "This car's split-folding rear seat (factory-fitted) passed a function check on 16 Dec 2026.",
+    "evidence_ids": [
+     "EQ-5",
+     "CHK-EQ-5"
+    ],
+    "photo_ids": [],
+    "observed_on": "16 Dec 2026",
+    "check": "Fold one part of the rear seat and load the weekend bags.",
+    "depends_on": []
+   },
+   {
+    "fact_key": "S01-AC",
+    "title": "AC function-checked",
+    "statement": "The AC passed a function check on 16 Dec 2026.",
+    "evidence_ids": [
+     "ac-check"
+    ],
+    "photo_ids": [],
+    "observed_on": "16 Dec 2026",
+    "check": null,
+    "depends_on": []
+   },
+   {
+    "fact_key": "S04-SVC-7",
+    "title": "Service at 34,000 km",
+    "statement": "A service is recorded on 5 Oct 2026 at 34,000 km at an authorised workshop. This record covers that service only.",
+    "evidence_ids": [
+     "SVC-7",
+     "SVC-INV-7"
+    ],
+    "photo_ids": [],
+    "observed_on": "5 Oct 2026",
+    "check": "Open the service record for this entry together.",
+    "depends_on": []
+   }
+  ],
+  "condition": {
+   "completed": [
+    {
+     "id": "JOB-421",
+     "component": "tyres",
+     "description": "front tyres replaced",
+     "date": "18 Dec 2026",
+     "payer": "dealer",
+     "amount_inr": 5600,
+     "amount_kind": "bill",
+     "included_in_quote": true,
+     "bill_ref": "BILL-421",
+     "finding_id": null
+    }
+   ],
+   "before_delivery": [
+    {
+     "key": "D-FND-13",
+     "kind": "commitment",
+     "severity": "standard",
+     "blocks": null,
+     "component": "front_bumper",
+     "title": "Front bumper: paint touch-up — approved before delivery, at no extra charge",
+     "detail": null,
+     "evidence_ids": [
+      "FND-13",
+      "JOB-433"
+     ],
+     "photo_ids": [],
+     "payer": "dealer",
+     "work_status": "approved"
+    }
+   ],
+   "findings": [
+    {
+     "key": "D-FND-15",
+     "kind": "limitation",
+     "severity": "standard",
+     "blocks": null,
+     "component": "underbody_guard",
+     "title": "Underbody guard: surface marks on the guard",
+     "detail": null,
+     "evidence_ids": [
+      "FND-15"
+     ],
+     "photo_ids": [
+      "M-001-6"
+     ],
+     "payer": null,
+     "work_status": null
+    }
+   ],
+   "buyer_may_pay": [
+    {
+     "key": "D-FND-12",
+     "kind": "buyer_cost",
+     "severity": "standard",
+     "blocks": null,
+     "component": "rear_bumper",
+     "title": "Rear bumper: light scuff on the lower edge — sold as seen",
+     "detail": "Optional repair at the buyer's choice and cost; estimate ₹1,200. Not part of the quote.",
+     "evidence_ids": [
+      "FND-12",
+      "JOB-434"
+     ],
+     "photo_ids": [
+      "M-001-4"
+     ],
+     "payer": "buyer",
+     "work_status": null
+    },
+    {
+     "key": "QUOTE-insurance",
+     "kind": "pending_amount",
+     "title": "Insurance — amount not yet quoted",
+     "detail": null,
+     "payer": "buyer"
+    }
+   ]
+  },
+  "details": {
+   "inspection": [
+    {
+     "id": "INS-001",
+     "result": "ok",
+     "date": "12 Dec 2026",
+     "checkpoints": 376,
+     "rating": null
+    }
+   ],
+   "underbody": {
+    "findings": [
+     {
+      "id": "FND-15",
+      "component": "underbody guard",
+      "text": "surface marks on the guard",
+      "result": "defect",
+      "date": "12 Dec 2026",
+      "photo_ids": [
+       "M-001-6"
+      ]
+     },
+     {
+      "id": "FND-16",
+      "component": "structural rails",
+      "text": "no visible deformation on the inspected rails",
+      "result": "no_visible_issue",
+      "date": "12 Dec 2026",
+      "photo_ids": [
+       "M-001-6"
+      ]
+     }
+    ],
+    "photos": [
+     {
+      "id": "M-001-6",
+      "area": "underbody",
+      "kind": "illustration",
+      "url": "/api/v1/vehicles/1/media/M-001-6",
+      "caption": "Underbody guard and rails (illustration)",
+      "illustration": true
+     }
+    ]
+   },
+   "service": {
+    "coverage": "partial",
+    "entries": [
+     {
+      "id": "SVC-7",
+      "date": "5 Oct 2026",
+      "odometer_km": 34000,
+      "workshop": "authorised"
+     }
+    ]
+   },
+   "ownership": {
+    "owner_count": 1,
+    "owner_count_confirmed": true,
+    "previous_usage": null,
+    "reason_for_sale": null
+   },
+   "documents": [
+    {
+     "kind": "rc",
+     "status": "clear",
+     "as_of": "10 Dec 2026"
+    },
+    {
+     "kind": "hypothecation",
+     "status": "clear",
+     "as_of": "10 Dec 2026"
+    },
+    {
+     "kind": "challan",
+     "status": "clear",
+     "as_of": "10 Dec 2026"
+    },
+    {
+     "kind": "insurance",
+     "status": "pending",
+     "as_of": "20 Dec 2026"
+    },
+    {
+     "kind": "cng_rc_endorsement",
+     "status": "clear",
+     "as_of": "10 Dec 2026"
+    },
+    {
+     "kind": "cng_cylinder_test",
+     "status": "pending",
+     "as_of": "20 Dec 2026"
+    }
+   ],
+   "coverage": [],
+   "certification": {
+    "status": "pending",
+    "valid_until": null
+   },
+   "equipment": [
+    {
+     "id": "EQ-3",
+     "feature": "rear parking camera",
+     "present": "yes",
+     "working": "pass",
+     "origin": "factory",
+     "checked_on": "16 Dec 2026"
+    },
+    {
+     "id": "EQ-4",
+     "feature": "Bluetooth",
+     "present": "yes",
+     "working": "pass",
+     "origin": "factory",
+     "checked_on": "16 Dec 2026"
+    },
+    {
+     "id": "EQ-5",
+     "feature": "split-folding rear seat",
+     "present": "yes",
+     "working": "pass",
+     "origin": "factory",
+     "checked_on": "16 Dec 2026"
+    }
+   ],
+   "quote": {
+    "quote_date": "2026-12-20",
+    "valid_until": "2027-01-10",
+    "is_current": true,
+    "vehicle_inr": 849000,
+    "lines": [
+     {
+      "kind": "vehicle",
+      "label_en": "Vehicle",
+      "label_hi": "वाहन",
+      "amount_inr": 849000,
+      "status": "confirmed",
+      "mandatory": true
+     },
+     {
+      "kind": "rc_transfer",
+      "label_en": "RC transfer",
+      "label_hi": "आरसी ट्रांसफ़र",
+      "amount_inr": 4500,
+      "status": "confirmed",
+      "mandatory": true
+     },
+     {
+      "kind": "insurance",
+      "label_en": "Insurance",
+      "label_hi": "बीमा",
+      "amount_inr": null,
+      "status": "pending",
+      "mandatory": true
+     }
+    ],
+    "total_before_insurance_inr": 853500,
+    "insurance_inr": null,
+    "insurance_status": "pending",
+    "total_all_in_inr": null,
+    "pending_mandatory": [
+     "insurance"
+    ],
+    "inclusions_en": [
+     "Front tyres replaced (JOB-421)",
+     "Front bumper touch-up before delivery (JOB-433)"
+    ],
+    "exclusions_en": [
+     "Insurance (quote pending)",
+     "Optional rear bumper scuff repair"
+    ],
+    "inclusions_hi": [
+     "आगे के टायर बदले गए (JOB-421)",
+     "डिलीवरी से पहले सामने के बंपर पर टच-अप (JOB-433)"
+    ],
+    "exclusions_hi": [
+     "बीमा (कोटेशन बाकी)",
+     "पीछे के बंपर की खरोंच की वैकल्पिक मरम्मत"
+    ]
+   }
+  },
+  "gallery": [
+   {
+    "id": "M-001-1",
+    "area": "exterior",
+    "kind": "illustration",
+    "url": "/api/v1/vehicles/1/media/M-001-1",
+    "caption": "Illustration — not a photo of this unit",
+    "illustration": true
+   },
+   {
+    "id": "M-001-3",
+    "area": "boot",
+    "kind": "illustration",
+    "url": "/api/v1/vehicles/1/media/M-001-3",
+    "caption": "Boot (illustration)",
+    "illustration": true
+   },
+   {
+    "id": "M-001-4",
+    "area": "damage",
+    "kind": "illustration",
+    "url": "/api/v1/vehicles/1/media/M-001-4",
+    "caption": "Rear bumper scuff location (illustration)",
+    "illustration": true
+   },
+   {
+    "id": "M-001-5",
+    "area": "tyres",
+    "kind": "illustration",
+    "url": "/api/v1/vehicles/1/media/M-001-5",
+    "caption": "Front tyres (illustration)",
+    "illustration": true
+   },
+   {
+    "id": "M-001-6",
+    "area": "underbody",
+    "kind": "illustration",
+    "url": "/api/v1/vehicles/1/media/M-001-6",
+    "caption": "Underbody guard and rails (illustration)",
+    "illustration": true
+   }
+  ],
+  "actions": {
+   "can_request_drive": false,
+   "drive_preference_only": true,
+   "can_create_proposal": false
+  },
+  "vehicle_id": 1
+ }
+}

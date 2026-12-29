@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Rear seat — illustration, not a photo of this unit">
+<title>Rear seat — illustration, not a photo of this unit</title>
+<rect width="640" height="400" fill="#f4f6f8"/>
+<path d="M170 90 Q170 70 195 70 L445 70 Q470 70 470 95 L470 230 L170 230 Z" fill="#8d99a6" stroke="#1f2933" stroke-width="5"/>
+<path d="M140 230 L500 230 Q520 232 520 255 L520 300 L120 300 L120 255 Q120 232 140 230 Z" fill="#7a8794" stroke="#1f2933" stroke-width="5"/>
+<line x1="320" y1="75" x2="320" y2="228" stroke="#1f2933" stroke-width="3" stroke-dasharray="6 6"/>
+<rect x="0" y="366" width="640" height="34" fill="#ffffff" opacity="0.92"/>
+<text x="16" y="388" font-family="Noto Sans, Segoe UI, sans-serif" font-size="15" fill="#6b7785">Illustration — not a photo of this unit · Rear seat</text>
+</svg>
