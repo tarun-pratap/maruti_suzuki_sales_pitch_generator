@@ -57,7 +57,7 @@ export function ReviewPage() {
   if (!q.data) return <div className="page"><ErrorBox error={q.error} /></div>
   return (
     <div className="page stack">
-      <h1 style={{ fontSize: 24 }}>{t('review.title')}</h1>
+      <h1 className="page-title">{t('review.title')}</h1>
       {msg && <p role="status" className="banner banner-info">{t('review.done')}</p>}
       {!q.data.tasks.length ? <p className="muted">{t('review.empty')}</p>
         : q.data.tasks.map((task) => <TaskCard key={task.id} task={task} onDone={() => { setMsg(true); void q.refetch() }} />)}

@@ -8,6 +8,7 @@ import type { Locale } from '../i18n'
 import { useDictation } from '../speech/dictation'
 import type { PitchBody } from '../hooks/usePitchRun'
 import { ErrorBox } from './Shell'
+import { Icon } from './Icon'
 
 type Rev = { revision_id: number; revision_no: number; status: string; change_note: string | null; created_at: string; locales: string[]; hooks: Record<string, string[]>; story: Record<string, string[]>; lead: string | null }
 
@@ -56,23 +57,24 @@ export function DsePanel({ data, visitId, locale, run, running, onClose }: {
   const cmp = (revs.data?.revisions ?? []).filter((r) => compare.includes(r.revision_id))
 
   return (
-    <aside aria-label={t('dse.panel')} style={{ position: 'fixed', top: 0, right: 0, bottom: 0, width: 'min(420px, 100vw)', background: '#fff', zIndex: 30, boxShadow: '-12px 0 40px rgba(0,0,0,.18)', overflowY: 'auto' }}>
-      <div className="sheet-head" style={{ position: 'sticky', top: 0, background: '#fff', zIndex: 1 }}>
-        <h2 style={{ fontSize: 18 }}>{t('dse.panel')}</h2><span className="spacer" />
+    <aside aria-label={t('dse.panel')} className="drawer">
+      <div className="drawer-head">
+        <span className="avatar" aria-hidden><Icon name="panel" size={16} /></span>
+        <h2>{t('dse.panel')}</h2><span className="spacer" />
         <button className="btn btn-sm" onClick={onClose}>{t('app.close')}</button>
       </div>
-      <div className="stack" style={{ padding: 16 }}>
+      <div className="drawer-body">
         {err != null && <ErrorBox error={err} />}
         {(staff.elevator_cue || staff.dse_cues.length > 0) && (
-          <section className="stack">
-            <h3>{t('dse.cues')}</h3>
+          <section className="drawer-group">
+            <h3><Icon name="sparkle" size={15} />{t('dse.cues')}</h3>
             {staff.elevator_cue && <p className="banner banner-info"><b>{t('present.elevatorCue')}:</b> {staff.elevator_cue}</p>}
             <ol style={{ paddingLeft: 20 }}>{staff.dse_cues.map((c, i) => <li key={i}>{c.text}</li>)}</ol>
           </section>
         )}
 
-        <section className="stack">
-          <h3>{t('dse.concerns')}</h3>
+        <section className="drawer-group">
+          <h3><Icon name="user" size={15} />{t('dse.concerns')}</h3>
           <div className="chips">
             {CHIPS.map((c) => <button key={c} className="chip" disabled={running} onClick={() => run({ intent: 'objection', chip: c })}>{t(`dse.chip.${c}`)}</button>)}
           </div>
@@ -82,7 +84,7 @@ export function DsePanel({ data, visitId, locale, run, running, onClose }: {
           <div className="row">
             {dict.supported && (
               <button className="btn btn-sm" aria-pressed={dict.listening} onPointerDown={(e) => { e.preventDefault(); dict.start() }} onPointerUp={dict.stop}
-                onPointerLeave={() => dict.listening && dict.stop()} title={t('capture.privacy')}>🎙 {dict.listening ? t('capture.dictating') : t('capture.dictate')}</button>
+                onPointerLeave={() => dict.listening && dict.stop()} title={t('capture.privacy')}><Icon name="mic" size={16} />{dict.listening ? t('capture.dictating') : t('capture.dictate')}</button>
             )}
             <button className="btn btn-sm btn-primary" disabled={running || !(text.trim() || dict.transcript.trim())} onClick={sendText}>{t('dse.send')}</button>
           </div>
@@ -91,8 +93,8 @@ export function DsePanel({ data, visitId, locale, run, running, onClose }: {
         </section>
 
         {data.pitch && (
-          <section className="stack">
-            <h3>{t('dse.edits')}</h3>
+          <section className="drawer-group">
+            <h3><Icon name="wrench" size={15} />{t('dse.edits')}</h3>
             <div className="chips">{EDITS.map((e) => <button key={e} className="chip" disabled={running} onClick={() => run({ intent: 'edit', instruction: e })}>{t(`dse.edit.${e}`)}</button>)}</div>
             <div className="row">
               <span>{t('dse.feedback')}</span>
@@ -105,8 +107,8 @@ export function DsePanel({ data, visitId, locale, run, running, onClose }: {
         )}
 
         {factOptions.length > 0 && (
-          <section className="stack">
-            <h3>{t('dse.challenge')}</h3>
+          <section className="drawer-group">
+            <h3><Icon name="alert" size={15} />{t('dse.challenge')}</h3>
             <p className="small muted">{t('dse.challengeHelp')}</p>
             <select className="input" value={challenge} onChange={(e) => setChallenge(e.target.value)} aria-label={t('dse.challenge')}>
               <option value="">—</option>
@@ -118,8 +120,8 @@ export function DsePanel({ data, visitId, locale, run, running, onClose }: {
         )}
 
         {sel && (
-          <details>
-            <summary><b>{t('dse.selection')}</b></summary>
+          <details className="drawer-group">
+            <summary>{t('dse.selection')}</summary>
             {sel.lead_reason && <p className="small"><b>{t('dse.lead')}:</b> {sel.lead_reason}</p>}
             <table className="table small">
               <thead><tr><th>fact</th><th>Σ</th><th>rel</th><th>dist</th><th>ev</th><th>ben</th></tr></thead>
@@ -133,8 +135,8 @@ export function DsePanel({ data, visitId, locale, run, running, onClose }: {
           </details>
         )}
 
-        <details>
-          <summary><b>{t('dse.revisions')}</b> ({revs.data?.revisions.length ?? 0})</summary>
+        <details className="drawer-group">
+          <summary>{t('dse.revisions')} <span className="pill pill-muted">{revs.data?.revisions.length ?? 0}</span></summary>
           <ul style={{ listStyle: 'none', padding: 0 }} className="stack">
             {(revs.data?.revisions ?? []).map((r) => (
               <li key={r.revision_id} className="row small">
@@ -158,8 +160,8 @@ export function DsePanel({ data, visitId, locale, run, running, onClose }: {
           )}
         </details>
 
-        <details>
-          <summary><b>{t('dse.research')}</b></summary>
+        <details className="drawer-group">
+          <summary>{t('dse.research')}</summary>
           <ul className="small" style={{ paddingLeft: 18 }}>
             {Object.entries(staff.research_summary).map(([k, v]) => <li key={k}>{t(`research.result.${k}`, { defaultValue: k })}: {v}</li>)}
           </ul>
@@ -167,8 +169,8 @@ export function DsePanel({ data, visitId, locale, run, running, onClose }: {
           <Link className="btn btn-sm" to={`/vehicles/${data.vehicle_id}/research`}>{t('research.title')}</Link>
         </details>
 
-        <section className="stack" style={{ borderTop: '1px solid var(--line)', paddingTop: 12 }}>
-          <h3>{t('dse.endVisit')}</h3>
+        <section className="drawer-group danger">
+          <h3><Icon name="logout" size={15} />{t('dse.endVisit')}</h3>
           <select className="input" value={outcome} onChange={(e) => setOutcome(e.target.value as typeof outcome)} aria-label={t('dse.outcome')}>
             {OUTCOMES.map((o) => <option key={o} value={o}>{t(`dse.outcomes.${o}`)}</option>)}
           </select>

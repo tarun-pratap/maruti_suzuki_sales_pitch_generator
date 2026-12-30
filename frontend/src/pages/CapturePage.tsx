@@ -9,6 +9,8 @@ import { useDictation } from '../speech/dictation'
 import { groupIndian } from '../lib/format'
 import { useVehicles } from '../api/visits'
 import type { Locale } from '../i18n'
+import { Icon } from '../components/Icon'
+import st from './pages.module.css'
 
 const PRIORITIES = ['family_space', 'low_upfront_spend', 'parking_ease', 'connectivity', 'comfort', 'safety_equipment', 'documented_history', 'fuel_type', 'automatic_ease', 'style', 'coverage'] as const
 const CONCERNS = ['upfront_expense', 'maintenance', 'condition_history', 'document_clarity', 'price_comparison'] as const
@@ -27,7 +29,7 @@ function Chips<T extends string>({ label, options, value, onChange, text, multi 
     } else onChange((value === o ? null : o) as never)
   }
   return (
-    <fieldset className="field" style={{ border: 0, padding: 0 }}>
+    <fieldset className={st.fieldset}>
       <legend>{label}</legend>
       <div className="chips">
         {options.map((o) => (
@@ -39,7 +41,7 @@ function Chips<T extends string>({ label, options, value, onChange, text, multi 
 }
 
 function Row({ children }: { children: ReactNode }) {
-  return <div className="row" style={{ alignItems: 'flex-end', gap: 16 }}>{children}</div>
+  return <div className={st.fieldRow}>{children}</div>
 }
 
 type Proposal = { extracted: Record<string, unknown>; evidence: { field: string; quote: string }[]; ambiguous_hard_constraints: string[]; notes_for_dse: string | null }
@@ -118,12 +120,12 @@ export function CapturePage() {
 
   return (
     <div className="page stack">
-      <div>
-        <h1 style={{ fontSize: 24 }}>{t('capture.title')}</h1>
-        <p className="muted">{t('capture.subtitle')}</p>
+      <div className="page-head">
+        <div><span className="eyebrow">#{vid}</span><h1 className="page-title">{t('capture.title')}</h1><p className="muted">{t('capture.subtitle')}</p></div>
       </div>
       {err != null && <ErrorBox error={err} />}
-      <section className="card stack">
+      <div className={st.capGrid}>
+      <section className={`card ${st.fieldGroup}`}>
         <Chips label={t('capture.model')} options={models} value={n.model ?? null} onChange={(v: string | null) => set({ model: v })} text={(o) => o} />
         {n.model && <Chips label={t('capture.strength')} options={STRENGTHS} value={n.model_strength ?? 'prefer'} onChange={(v: Strength | null) => set({ model_strength: v ?? 'prefer' })} text={(o) => t(`capture.${o}`)} />}
         <Row>
@@ -141,9 +143,9 @@ export function CapturePage() {
           {n.fuel && <Chips label={t('capture.strength')} options={STRENGTHS} value={n.fuel_strength ?? 'prefer'} onChange={(v: Strength | null) => set({ fuel_strength: v ?? 'prefer' })} text={(o) => t(`capture.${o}`)} />}
         </Row>
         <Chips label={t('capture.priority')} options={PRIORITIES} value={n.priority ?? null} onChange={(v: string | null) => set({ priority: v })} text={(o) => t(`priority.${o}`)} />
-        <button type="button" className="btn btn-ghost" aria-expanded={more} onClick={() => setMore(!more)}>{more ? '−' : '+'} {t('capture.more')}</button>
+        <button type="button" className="btn btn-soft" style={{ alignSelf: 'flex-start' }} aria-expanded={more} onClick={() => setMore(!more)}>{more ? '−' : '+'} {t('capture.more')}</button>
         {more && (
-          <div className="stack">
+          <div className={st.fieldGroup} style={{ borderTop: '1px solid var(--line-2)', paddingTop: 18 }}>
             <Chips multi label={t('capture.uses')} options={USES} value={n.uses ?? []} onChange={(v: string[]) => set({ uses: v })} text={(o) => t(`use.${o}`)} />
             <Chips multi label={t('capture.concern')} options={CONCERNS} value={n.concerns ?? []} onChange={(v: string[]) => set({ concerns: v })} text={(o) => t(`concern.${o}`)} />
             <Row>
@@ -168,21 +170,21 @@ export function CapturePage() {
         )}
       </section>
 
-      <section className="card stack" aria-labelledby="dict">
-        <h2 id="dict" style={{ fontSize: 16 }}>{t('capture.typeInstead')}</h2>
+      <section className={`card stack ${st.capSide}`} aria-labelledby="dict">
+        <h2 id="dict" className="section-title"><span className="avatar" aria-hidden><Icon name="mic" size={16} /></span>{t('capture.typeInstead')}</h2>
         {dict.supported ? (
           <>
             <p className="small muted">{t('capture.privacy')}</p>
-            <button type="button" className="btn" aria-pressed={dict.listening}
+            <button type="button" className={`btn ${st.micBtn}`} aria-pressed={dict.listening}
               onPointerDown={(e) => { e.preventDefault(); dict.start() }} onPointerUp={dict.stop} onPointerLeave={() => dict.listening && dict.stop()}
               onKeyDown={(e) => { if ((e.key === ' ' || e.key === 'Enter') && !dict.listening) { e.preventDefault(); dict.start() } }}
               onKeyUp={(e) => { if (e.key === ' ' || e.key === 'Enter') dict.stop() }}>
-              🎙 {dict.listening ? t('capture.dictating') : t('capture.dictate')}
+              <Icon name="mic" size={17} />{dict.listening ? t('capture.dictating') : t('capture.dictate')}
             </button>
           </>
         ) : <p className="small muted">{t('capture.noSpeech')}</p>}
         <textarea className="input" rows={2} maxLength={600} value={text} onChange={(e) => setText(e.target.value)} aria-label={t('capture.typeInstead')} />
-        <div><button type="button" className="btn" disabled={busy || text.trim().length < 2} onClick={interpret}>{t('capture.interpret')}</button></div>
+        <div><button type="button" className="btn btn-soft" disabled={busy || text.trim().length < 2} onClick={interpret}><Icon name="sparkle" size={16} />{t('capture.interpret')}</button></div>
         {proposal && (
           <div className="banner banner-info stack" role="status">
             <b>{t('capture.confirmFields')}</b>
@@ -203,10 +205,11 @@ export function CapturePage() {
           </div>
         )}
       </section>
+      </div>
 
-      <div className="row">
-        <button className="btn btn-primary" disabled={busy} onClick={save}>{back ? t('capture.saveStay') : t('capture.save')}</button>
-        {back && <button className="btn" onClick={() => nav(`/visits/${vid}/${back}`)}>{t('app.back')}</button>}
+      <div className={st.capFoot}>
+        <button className="btn btn-primary btn-lg" disabled={busy} onClick={save}>{back ? t('capture.saveStay') : t('capture.save')}<Icon name="arrowRight" size={18} /></button>
+        {back && <button className="btn btn-lg" onClick={() => nav(`/visits/${vid}/${back}`)}>{t('app.back')}</button>}
       </div>
     </div>
   )

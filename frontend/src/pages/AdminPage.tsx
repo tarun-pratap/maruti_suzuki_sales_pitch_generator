@@ -24,14 +24,14 @@ export function AdminPage() {
   }
   return (
     <div className="page stack">
-      <h1 style={{ fontSize: 24 }}>{t('admin.title')}</h1>
+      <h1 className="page-title">{t('admin.title')}</h1>
       <section className="card stack">
-        <h2 style={{ fontSize: 18 }}>{t('admin.dealers')}</h2>
+        <h2 className="section-title">{t('admin.dealers')}</h2>
         {dealers.error != null && <ErrorBox error={dealers.error} />}
         <ul style={{ paddingLeft: 18 }}>{(dealers.data?.dealers ?? []).map((d) => <li key={d.dealer_id}>{d.code} — {d.name}</li>)}</ul>
       </section>
       <form className="card stack" onSubmit={submit}>
-        <h2 style={{ fontSize: 18 }}>{t('admin.addUser')}</h2>
+        <h2 className="section-title">{t('admin.addUser')}</h2>
         <div className="row" style={{ alignItems: 'flex-end' }}>
           <label className="field">{t('login.email')}<input className="input" type="email" required value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></label>
           <label className="field">Name<input className="input" required value={f.display_name} onChange={(e) => setF({ ...f, display_name: e.target.value })} /></label>
@@ -46,7 +46,7 @@ export function AdminPage() {
         <div><button className="btn btn-primary">{t('admin.addUser')}</button></div>
       </form>
       <section className="card stack">
-        <h2 style={{ fontSize: 18 }}>{t('admin.policies')} {pol.data && <span className="pill pill-warn">{pol.data.policy_version}{pol.data.provisional ? ' · provisional' : ''}</span>}</h2>
+        <h2 className="section-title">{t('admin.policies')} {pol.data && <span className="pill pill-warn">{pol.data.policy_version}{pol.data.provisional ? ' · provisional' : ''}</span>}</h2>
         <div style={{ overflowX: 'auto' }}><table className="table small"><tbody>{(pol.data?.passages ?? []).map((p) => (
           <tr key={`${p.id}-${p.version}`}><td>{p.id}</td><td>v{p.version}</td><td>{p.topic}</td><td>{p.lang}</td><td>{p.status}</td><td>{p.effective_from} → {p.effective_to ?? '…'}</td><td>{p.title}</td></tr>))}</tbody></table></div>
       </section>

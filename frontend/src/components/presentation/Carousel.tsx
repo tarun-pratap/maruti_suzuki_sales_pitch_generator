@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode, type KeyboardEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Icon } from '../Icon'
 import s from './Presentation.module.css'
 
 // Manual, accessible scroll-snap carousel: swipe, arrows, keyboard; no autoplay. Returns to card 1 when
@@ -17,9 +18,10 @@ export function Carousel({ items, resetKey, label }: { items: ReactNode[]; reset
     if (!el || !el.children.length) return
     const child = el.children[0] as HTMLElement
     const w = child.getBoundingClientRect().width || 1
-    const per = Math.max(1, Math.round((el.clientWidth + 12) / (w + 12)))
+    const gap = parseFloat(getComputedStyle(el).columnGap) || 0
+    const per = Math.max(1, Math.round((el.clientWidth + gap) / (w + gap)))
     setVisible(per)
-    setIndex(Math.round(el.scrollLeft / (w + 12)))
+    setIndex(Math.round(el.scrollLeft / (w + gap)))
   }, [])
 
   useEffect(() => {
@@ -61,10 +63,13 @@ export function Carousel({ items, resetKey, label }: { items: ReactNode[]; reset
         ))}
       </div>
       {needsNav && (
-        <div className="row" style={{ justifyContent: 'center', marginTop: 8 }}>
-          <button className={s.navBtn} onClick={() => go(index - 1)} disabled={index <= 0} aria-label={t('present.prev')}>‹</button>
+        <div className={s.carNav}>
+          <div className={s.segments} aria-hidden>
+            {items.map((_, i) => <span key={i} className={i >= index && i < last ? s.segOn : undefined} />)}
+          </div>
           <span className={s.position} aria-live="polite">{index + 1}–{last} / {items.length}</span>
-          <button className={s.navBtn} onClick={() => go(index + 1)} disabled={last >= items.length} aria-label={t('present.next')}>›</button>
+          <button className={s.navBtn} onClick={() => go(index - 1)} disabled={index <= 0} aria-label={t('present.prev')}><Icon name="chevronLeft" size={20} strokeWidth={2.2} /></button>
+          <button className={s.navBtn} onClick={() => go(index + 1)} disabled={last >= items.length} aria-label={t('present.next')}><Icon name="chevronRight" size={20} strokeWidth={2.2} /></button>
         </div>
       )}
       <div className="visually-hidden" aria-live="polite">{announce}</div>

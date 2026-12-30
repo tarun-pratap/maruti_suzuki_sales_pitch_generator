@@ -33,6 +33,16 @@
   (incl. visit events). Compose stack verified: migrate on start, seed twice in container, persistence across
   restart, SPA on :8000, en/hi one-page PDFs rendered inside Linux.
 
+## 2026-12-29 — UI revamp (owner request)
+- New design system (tokens, global components, inline SVG icon set), restyled shell, login, home, matches,
+  needs capture, DSE drawer and the customer presentation (identity hero, notices grid, highlight cards with
+  progress segments, story callout, condition tiles, records accordion, floating action dock).
+- Same data, same disclosures, same accessible names. Unit 10/10; e2e 12 pass. The QR decode test fails only at
+  opening the LAN URL when the API is bound to 127.0.0.1 (run `dev.ps1 -Lan` for that test). Present mode
+  is still free of staff text, and 1024×768 and 390px show no horizontal overflow.
+- Owner decision: no automatic AI generation. The staff car page shows Generate pitch / Generate in this
+  language / Regenerate, and a model run starts only from a tap. Unit test guards that opening a car makes no pitch call.
+
 ## Next
 - With the owner's private key: one live run of the CTO script; then mark live AI verified or failed.
 - Manual: real phone scan over LAN, audible en/hi voices in Edge, touch swipe.

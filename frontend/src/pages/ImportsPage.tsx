@@ -41,7 +41,7 @@ export function ImportsPage() {
   }
   return (
     <div className="page stack">
-      <h1 style={{ fontSize: 24 }}>{t('imports.title')}</h1>
+      <h1 className="page-title">{t('imports.title')}</h1>
       <p className="muted">{t('imports.help')}</p>
       <div className="card row">
         <label className="field">{t('imports.file')}
@@ -55,7 +55,7 @@ export function ImportsPage() {
         <section className="card stack">
           {pv.errors.length > 0 && (
             <>
-              <h2 style={{ fontSize: 18 }}>{t('imports.errors')}</h2>
+              <h2 className="section-title">{t('imports.errors')}</h2>
               <div style={{ overflowX: 'auto' }}><table className="table small">
                 <thead><tr><th>{t('imports.sheet')}</th><th>{t('imports.row')}</th><th>{t('imports.field')}</th><th>{t('imports.cause')}</th></tr></thead>
                 <tbody>{pv.errors.map((e, i) => <tr key={i}><td>{e.sheet ?? '—'}</td><td>{e.row ?? '—'}</td><td>{e.field ?? '—'}</td><td>{e.cause}</td></tr>)}</tbody>
