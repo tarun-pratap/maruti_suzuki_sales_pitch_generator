@@ -10,7 +10,7 @@ export function Sheet({ title, onClose, children, foot, wide }: { title: string;
   }, [])
   return (
     <dialog ref={ref} className="sheet" onClose={onClose} aria-label={title} style={wide ? { maxWidth: 'min(1100px, 96vw)' } : undefined}>
-      <div className="sheet-head"><h2 style={{ fontSize: 18 }}>{title}</h2><span className="spacer" />
+      <div className="sheet-head"><h2>{title}</h2><span className="spacer" />
         <button className="btn btn-sm" onClick={() => ref.current?.close()}>{t('app.close')}</button></div>
       <div className="sheet-body">{children}</div>
       {foot && <div className="sheet-foot">{foot}</div>}

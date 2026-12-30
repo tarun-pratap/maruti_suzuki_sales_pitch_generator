@@ -21,6 +21,23 @@ function mockFetch() {
 afterEach(() => { vi.unstubAllGlobals(); calls.length = 0 })
 
 describe('Staff presentation page', () => {
+  it('never starts an AI run on its own: generation waits for the Generate pitch button', async () => {
+    mockFetch()
+    me.ai_configured = true
+    try {
+      render(
+        <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+          <MemoryRouter initialEntries={[`/visits/7/cars/${staffView.vehicle_id}`]}>
+            <Routes><Route path="/visits/:visitId/cars/:vehicleId" element={<StaffPresentationPage />} /></Routes>
+          </MemoryRouter>
+        </QueryClientProvider>,
+      )
+      await screen.findByRole('button', { name: 'Generate pitch' })
+      await new Promise((r) => setTimeout(r, 50))
+      expect(calls.some((u) => u.includes('/pitches'))).toBe(false)
+    } finally { me.ai_configured = false }
+  })
+
   it('Present mode unmounts the DSE panel and asks the server for the customer projection', async () => {
     mockFetch()
     render(

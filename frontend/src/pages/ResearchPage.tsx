@@ -68,21 +68,21 @@ export function ResearchPage() {
   return (
     <div className="page stack">
       <div className="row">
-        <h1 style={{ fontSize: 24 }}>{t('research.title')} · {r.stock_id}</h1>
+        <h1 className="page-title">{t('research.title')} · {r.stock_id}</h1>
         <span className="pill pill-muted">rev {r.revision} · {r.catalogue_version}</span>
         <span className="spacer" />
         {(roles.has('inventory_reviewer') || roles.has('dealer_manager')) && <button className="btn" disabled={busy} onClick={rerun}>{t('research.rerun')}</button>}
       </div>
       <p className="small muted">{t('research.catalogueNote')}</p>
       <section className="card">
-        <h2 style={{ fontSize: 18 }}>{t('research.summary')}</h2>
+        <h2 className="section-title">{t('research.summary')}</h2>
         <div className="row" style={{ marginTop: 8 }}>
           {Object.entries(r.totals).map(([k, v]) => <span key={k} className={`pill ${tone[k] ?? 'pill-muted'}`}>{t(`research.result.${k}`, { defaultValue: k })}: {v}</span>)}
         </div>
       </section>
       {(exceptions.length > 0 || openTasks.length > 0 || followUps.length > 0) && (
         <section className="card stack">
-          <h2 style={{ fontSize: 18 }}>{t('research.exceptions')}</h2>
+          <h2 className="section-title">{t('research.exceptions')}</h2>
           {openTasks.map((tk) => <div key={tk.id} className="banner banner-warn small">#{tk.id} {tk.kind}: {tk.message} {tk.fact_key && `(${tk.fact_key})`}</div>)}
           {exceptions.map((it) => <Item key={`x-${it.item_id}`} it={it} vehicleId={id} hi={hi} />)}
           {followUps.length > 0 && (
@@ -96,17 +96,17 @@ export function ResearchPage() {
       {r.groups.map((g) => (
         <details key={g.group} className="card">
           <summary className="row" style={{ cursor: 'pointer' }}>
-            <h2 style={{ fontSize: 17 }}>{hi ? g.label_hi : g.label_en}</h2><span className="spacer" />
+            <h2 className="section-title">{hi ? g.label_hi : g.label_en}</h2><span className="spacer" />
             {Object.entries(g.counts).filter(([, v]) => v).map(([k, v]) => <span key={k} className={`pill ${tone[k] ?? 'pill-muted'}`}>{t(`research.result.${k}`, { defaultValue: k })} {v}</span>)}
           </summary>
           {g.items.map((it) => <Item key={it.item_id} it={it} vehicleId={id} hi={hi} />)}
         </details>
       ))}
       <section className="card stack">
-        <h2 style={{ fontSize: 18 }}>{t('research.facts')}</h2>
+        <h2 className="section-title">{t('research.facts')}</h2>
         <ul className="small" style={{ paddingLeft: 18 }}>{r.facts.map((f) => (
           <li key={f.fact_key}><b>{hi ? f.title_hi : f.title_en}</b> — {hi ? f.statement_hi : f.statement_en} <span className="muted">[{f.evidence_ids.join(', ')}]</span>{f.hold && <span className="pill pill-bad"> {t('dse.heldFacts')}</span>}</li>))}</ul>
-        <h2 style={{ fontSize: 18 }}>{t('research.disclosures')}</h2>
+        <h2 className="section-title">{t('research.disclosures')}</h2>
         <ul className="small" style={{ paddingLeft: 18 }}>{r.disclosures.map((d) => (
           <li key={d.key}><b>{hi ? d.title_hi : d.title_en}</b>{(hi ? d.detail_hi : d.detail_en) ? ` — ${hi ? d.detail_hi : d.detail_en}` : ''} <span className="muted">({d.severity})</span></li>))}</ul>
       </section>

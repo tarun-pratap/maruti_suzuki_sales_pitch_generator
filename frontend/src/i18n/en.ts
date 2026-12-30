@@ -21,10 +21,14 @@ const en = {
   login: {
     title: 'Sign in', email: 'Email', password: 'Password', submit: 'Sign in',
     failed: 'Email or password is incorrect.', demoNote: 'Local demo accounts only.',
+    tagline: 'Show each buyer why this car, in its recorded condition and at its quoted price, deserves a look.',
+    point1: 'Evidence behind every highlight', point2: 'Disclosures that never scroll away', point3: 'English and हिन्दी, with voice',
   },
   home: {
     newVisit: 'New visit', newVisitHint: 'Start with an anonymous customer. Nothing personal is required.',
     knowCar: 'I know the car', explore: 'Help me explore', scan: 'Scan a car QR',
+    knowCarHint: 'Pick the car from stock and open it now', exploreHint: 'Capture needs in 30 seconds, then see matches',
+    scanHint: 'Point the camera at the label on the car', showAll: 'Show all ({{n}})', showLess: 'Show fewer',
     today: 'Recent visits', noVisits: 'No visits yet.', open: 'Open', closed: 'Closed', resume: 'Resume',
     inventory: 'Inventory', search: 'Search stock ID or model', tasks: 'open review items',
     aiOff: 'AI pitch is not configured on this server. The factual presentation still works.',
@@ -106,7 +110,7 @@ const en = {
     unavailableCar: 'This car is no longer available.',
   },
   pitch: {
-    generate: 'Generate pitch', regenerate: 'Regenerate', generating: 'Preparing the personalised story…',
+    generate: 'Generate pitch', regenerate: 'Regenerate', generateLanguage: 'Generate in this language', generating: 'Preparing the personalised story…',
     unavailable: 'AI pitch temporarily unavailable', unavailableHelp: 'The factual presentation is still complete. Try again in a moment.',
     notConfigured: 'AI pitch is not configured on this server. The factual presentation is complete.',
     stale: 'Needs changed while preparing; showing the current version.', failedValidation: 'The draft did not pass the evidence checks and was not shown.',
@@ -189,6 +193,11 @@ const en = {
     title: 'QR labels', print: 'Print labels', localWarn: 'These codes point to {{base}}, which a phone cannot open. Enable LAN access first (scripts/enable-lan.ps1) and set PUBLIC_BASE_URL.',
     ref: 'Stock ref', scanTitle: 'Scan a car', scanHelp: 'Point the camera at the label on the car.', manual: 'Or choose the car from the list',
     noCamera: 'Camera not available here. Choose the car from the list.',
+    camInsecure: 'The browser blocks the camera on {{origin}} because the address is not secure (http on a network address). Open the app at http://localhost:5173 on this laptop, or use the list below.',
+    camDenied: 'Camera permission is blocked for this site. Allow the camera in the browser’s site settings (the icon next to the address), then reload. Or use the list below.',
+    camMissing: 'No camera was found on this device. Use the list below.',
+    camBusy: 'The camera is in use by another app (for example Teams or Zoom). Close it, then reload. Or use the list below.',
+    retry: 'Try the camera again', starting: 'Starting camera… allow access if the browser asks.',
   },
   public: {
     title: 'Car details', personalise: 'Tell us what matters to you', personaliseHelp: 'Optional. Nothing personal is asked.',

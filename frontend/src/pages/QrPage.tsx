@@ -28,15 +28,15 @@ export function QrPage() {
       <style>{`@media print { header, .no-print { display: none !important; } .page { padding: 0 !important; max-width: none !important; }
         .qr-grid { gap: 6mm !important; } .qr-label { break-inside: avoid; border: 1px dashed #999 !important; } @page { size: A4; margin: 10mm; } }`}</style>
       <div className="row no-print">
-        <h1 style={{ fontSize: 24 }}>{t('qr.title')}</h1><span className="spacer" />
+        <h1 className="page-title">{t('qr.title')}</h1><span className="spacer" />
         <button className="btn btn-primary" onClick={() => window.print()}>{t('qr.print')}</button>
       </div>
       {q.data.localhost_warning && <div className="banner banner-warn no-print">{t('qr.localWarn', { base: q.data.base_url })}</div>}
-      <div className="qr-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))', gap: 16 }}>
+      <div className="qr-grid">
         {q.data.labels.map((l) => (
-          <div key={l.vehicle_id} className="card qr-label" style={{ textAlign: 'center' }}>
+          <div key={l.vehicle_id} className="card qr-label">
             <div style={{ display: 'flex', justifyContent: 'center' }}><Qr text={l.url} /></div>
-            <div style={{ fontWeight: 700, fontSize: 20 }}>{l.stock_ref}</div>
+            <div style={{ fontWeight: 800, fontSize: 22, letterSpacing: '-0.02em' }}>{l.stock_ref}</div>
             <div className="small">{l.model} {l.variant}</div>
             <div className="small muted">{t('app.brand')} · {t('app.fictional')}</div>
           </div>

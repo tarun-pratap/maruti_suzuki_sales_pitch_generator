@@ -6,7 +6,8 @@ import { ApiError, get, post } from '../api/client'
 import { useMe } from '../api/hooks'
 import type { Presentation, Visit } from '../api/types'
 import type { Locale } from '../i18n'
-import { PresentationView } from '../components/presentation/Presentation'
+import { PresentationView, presentationStyles } from '../components/presentation/Presentation'
+import { Icon } from '../components/Icon'
 import { DsePanel } from '../components/DsePanel'
 import { ShareDialog } from '../components/ShareDialog'
 import { Sheet } from '../components/Sheet'
@@ -33,7 +34,6 @@ export function StaffPresentationPage() {
   const [shareOpen, setShareOpen] = useState(false)
   const [follow, setFollow] = useState(false)
   const [actionMsg, setActionMsg] = useState<string | null>(null)
-  const attempted = useRef(new Set<string>())
   const lastRun = useRef<PitchBody | null>(null)
 
   // The customer's language: an explicit switch wins, else the language captured in needs, else the UI language.
@@ -86,19 +86,7 @@ export function StaffPresentationPage() {
     void runner.start(body)
   }, [carId, loc, runner, visit.data?.pref_revision])
 
-  // Generate only when allowed: AI configured, car eligible, and no current revision for these inputs and this language.
-  useEffect(() => {
-    if (!data?.staff || runner.running || !me?.ai_configured) return
-    const fit = data.fit
-    if (fit && fit.status !== 'eligible') return
-    const ps = data.pitch_state
-    const key = `${carId}-${data.versions.vehicle_revision}-${data.versions.pref_revision}-${loc}`
-    if (attempted.current.has(key)) return
-    const current = ps && ps.status === 'current' && !ps.outdated_preferences
-    if (current && ps.has_locale) return
-    attempted.current.add(key)
-    run({ intent: current ? 'language' : 'generate' })
-  }, [data, runner.running, me?.ai_configured, carId, loc, run])
+  // No automatic generation: every AI run (and its cost) starts from an explicit DSE tap.
 
   useEffect(() => {
     if (runner.error) {
@@ -131,11 +119,18 @@ export function StaffPresentationPage() {
   }
 
   const nodeLabel = runner.nodes.length ? t(`pitch.progress.${runner.nodes[runner.nodes.length - 1]}`, { defaultValue: '' }) : ''
+  const ps = data.pitch_state
+  const currentPitch = !!ps && ps.status === 'current' && !ps.outdated_preferences
+  const canGenerate = !present && me?.ai_configured && data.fit?.status !== 'mismatch' && data.fit?.status !== 'unavailable'
   const pitchArea = runner.running ? (
-    <span className="row small" role="status"><span className="spinner" aria-hidden />{tc('pitch.generating')}{!present && nodeLabel ? ` · ${nodeLabel}` : ''}</span>
-  ) : !present && me?.ai_configured && data.fit?.status !== 'mismatch' && data.fit?.status !== 'unavailable' ? (
-    <button className="btn btn-sm" onClick={() => run({ intent: 'generate' }, loc)}>{data.pitch ? t('pitch.regenerate') : t('pitch.generate')}</button>
-  ) : null
+    <span className={presentationStyles.pitchStatus} role="status"><span className="spinner" aria-hidden />{tc('pitch.generating')}{!present && nodeLabel ? ` · ${nodeLabel}` : ''}</span>
+  ) : !canGenerate ? null : !currentPitch ? (
+    <button className="btn btn-sm btn-primary" onClick={() => run({ intent: 'generate' }, loc)}><Icon name="sparkle" size={16} />{t('pitch.generate')}</button>
+  ) : !ps.has_locale ? (
+    <button className="btn btn-sm btn-primary" onClick={() => run({ intent: 'language' }, loc)}><Icon name="sparkle" size={16} />{t('pitch.generateLanguage')}</button>
+  ) : (
+    <button className="btn btn-sm btn-soft" onClick={() => run({ intent: 'generate' }, loc)}><Icon name="sparkle" size={16} />{t('pitch.regenerate')}</button>
+  )
 
   const showMsg = msg && (!msg.staffOnly || !present)
   const banner = (
@@ -153,12 +148,12 @@ export function StaffPresentationPage() {
   )
 
   const topActions = present ? (
-    <button className="btn btn-sm" onClick={() => setPresent(false)}>{tc('present.exitPresent')}</button>
+    <button className="btn btn-sm" onClick={() => setPresent(false)}><Icon name="x" size={16} />{tc('present.exitPresent')}</button>
   ) : (
     <>
-      <Link className="btn btn-sm btn-ghost" to={`/visits/${vid}/matches`}>{t('matches.title')}</Link>
-      <button className="btn btn-sm btn-primary" onClick={() => { setPanel(false); setPresent(true) }}>{t('present.present')}</button>
-      <button className="btn btn-sm" aria-expanded={panel} onClick={() => setPanel(!panel)}>{t('dse.open')}</button>
+      <Link className="btn btn-sm btn-ghost" to={`/visits/${vid}/matches`}><Icon name="list" size={16} />{t('matches.title')}</Link>
+      <button className="btn btn-sm btn-primary" onClick={() => { setPanel(false); setPresent(true) }}><Icon name="monitor" size={16} />{t('present.present')}</button>
+      <button className="btn btn-sm" aria-expanded={panel} onClick={() => setPanel(!panel)}><Icon name="panel" size={16} />{t('dse.open')}</button>
     </>
   )
 
